@@ -11,6 +11,8 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,3 +40,14 @@ jobs:
           name: gpslogger-test-apk
           path: gpslogger/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      - name: Publish as a downloadable pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp gpslogger/build/outputs/apk/debug/*.apk gpslogger-test.apk
+          gh release delete test-latest --cleanup-tag --yes || true
+          gh release create test-latest gpslogger-test.apk --prerelease \
+            --title "Test build" \
+            --notes "Test build of commit ${GITHUB_SHA}. Installs as GPSLogger (debug) next to the normal app." \
+            --target "${GITHUB_SHA}"
