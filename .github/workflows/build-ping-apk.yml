@@ -1,7 +1,7 @@
 name: Build Ping APK
 
 # Fork-only. Builds a debug APK (installs next to the normal app, as app.waymark.sender)
-# and attaches it to the run as an artifact. The signing key is fixed, so a newer test APK can be
+# and attaches it to the run as an artifact. The signing key is fixed (PING_DEBUG_KEYSTORE, read by build.gradle), so a newer test APK can be
 # installed over an older one without uninstalling. It is a throwaway test key, not a release key.
 on:
   push:
@@ -32,6 +32,8 @@ jobs:
         run: ./gradlew testDebugUnitTest -Dpre-dex=false -q --no-configuration-cache
 
       - name: Build debug APK
+        env:
+          PING_DEBUG_KEYSTORE: ${{ github.workspace }}/.github/test-build/debug.keystore
         run: ./gradlew assembleDebug -Dpre-dex=false --no-configuration-cache
 
       - name: Upload APK
