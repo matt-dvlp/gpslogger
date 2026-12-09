@@ -576,4 +576,34 @@
     <string name="tab_share">Share</string>
     <string name="tab_log">Log</string>
     <string name="tab_settings">Settings</string>
+
+    <!-- Ping Share screen -->
+    <string name="ping_state_not_sharing">Not sharing</string>
+    <string name="ping_state_sharing">Sharing</string>
+    <string name="ping_state_not_logging">Not logging</string>
+    <string name="ping_state_logging">Logging</string>
+    <string name="ping_start">Start</string>
+    <string name="ping_left">left</string>
+    <string name="ping_min_left">min left</string>
+    <string name="ping_no_limit">No limit</string>
+    <string name="ping_ring_no_limit">no limit</string>
+    <string name="ping_stops_at">Stops at %1$s</string>
+    <string name="ping_since">Since %1$s</string>
+    <string name="ping_hold_to_stop">Hold to stop</string>
+    <string name="ping_tap_to_start">Tap to start</string>
+    <string name="ping_waiting_gps">Waiting for GPS…</string>
+    <string name="ping_last_point">Last point %1$s</string>
+    <string name="ping_chip_1h">1 h</string>
+    <string name="ping_chip_3h">3 h</string>
+    <string name="ping_chip_until">Until…</string>
+    <string name="ping_chip_until_at">Until %1$s</string>
+    <string name="ping_chip_change">Change timer</string>
+    <string name="ping_chip_plus30">+30 min</string>
+    <string name="ping_chip_plus1h">+1 h</string>
+    <string name="ping_share_with">Share with</string>
+    <string name="ping_log_only">Log only</string>
+    <string name="ping_custom_url">Custom URL</string>
+    <string name="ping_btn_note">Note</string>
+    <string name="ping_btn_one_point">One point</string>
+    <string name="ping_btn_send_log">Send log</string>
 </resources>

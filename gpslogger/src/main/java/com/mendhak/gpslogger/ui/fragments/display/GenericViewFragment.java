@@ -59,6 +59,9 @@ public abstract class GenericViewFragment extends Fragment {
     private PreferenceHelper preferenceHelper = PreferenceHelper.getInstance();
     private Session session = Session.getInstance();
 
+    /** A view that already asks "how long" itself (Ping's Share screen) sets this, so the list does not show twice. */
+    protected boolean skipHowLongDialog = false;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -109,7 +112,7 @@ public abstract class GenericViewFragment extends Fragment {
             return;
         }
 
-        if (preferenceHelper.shouldAskHowLongWhenStarting()) {
+        if (!skipHowLongDialog && preferenceHelper.shouldAskHowLongWhenStarting()) {
             showHowLongDialog();
             return;
         }

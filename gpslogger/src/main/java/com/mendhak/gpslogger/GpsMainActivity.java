@@ -101,6 +101,7 @@ import com.mendhak.gpslogger.ui.fragments.display.GpsBigViewFragment;
 import com.mendhak.gpslogger.ui.fragments.display.GpsDetailedViewFragment;
 import com.mendhak.gpslogger.ui.fragments.display.GpsLogViewFragment;
 import com.mendhak.gpslogger.ui.fragments.display.GpsSimpleViewFragment;
+import com.mendhak.gpslogger.ui.fragments.display.PingShareFragment;
 import com.mikepenz.materialdrawer.AccountHeader;
 import com.mikepenz.materialdrawer.AccountHeaderBuilder;
 import com.mikepenz.materialdrawer.Drawer;
@@ -689,7 +690,7 @@ public class GpsMainActivity extends AppCompatActivity
     /**
      * Helper method, launches activity in a delayed handler, less stutter
      */
-    private void launchPreferenceScreen(final String whichFragment) {
+    public void launchPreferenceScreen(final String whichFragment) {
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -1097,6 +1098,12 @@ public class GpsMainActivity extends AppCompatActivity
         }
         tabShare.setSelected(position != 3);
         tabLog.setSelected(position == 3);
+
+        // The new Share screen has its own Note / One point / Send log buttons.
+        View bottomToolbar = findViewById(R.id.toolbarBottom);
+        if (bottomToolbar != null) {
+            bottomToolbar.setVisibility(position == 0 ? View.GONE : View.VISIBLE);
+        }
     }
 
     private void loadDefaultFragmentView() {
@@ -1110,7 +1117,7 @@ public class GpsMainActivity extends AppCompatActivity
         switch (position) {
             default:
             case 0:
-                transaction.replace(R.id.container, GpsSimpleViewFragment.newInstance());
+                transaction.replace(R.id.container, PingShareFragment.newInstance());
                 break;
             case 1:
                 transaction.replace(R.id.container, GpsDetailedViewFragment.newInstance());
@@ -1230,7 +1237,7 @@ public class GpsMainActivity extends AppCompatActivity
     /**
      * Changes the automatic stop timer of the running logging session. Counts from now.
      */
-    private void changeStopTimer() {
+    public void changeStopTimer() {
         if (!session.isStarted()) {
             return;
         }
@@ -1369,7 +1376,7 @@ public class GpsMainActivity extends AppCompatActivity
     }
 
 
-    private void forceAutoSendNow() {
+    public void forceAutoSendNow() {
         LOG.debug("User forced an auto send");
 
         if (preferenceHelper.isAutoSendEnabled()) {
@@ -1385,7 +1392,7 @@ public class GpsMainActivity extends AppCompatActivity
         }
     }
 
-    private void logSinglePoint() {
+    public void logSinglePoint() {
         EventBus.getDefault().post(new CommandEvents.LogOnce());
         enableDisableMenuItems();
     }
@@ -1395,7 +1402,7 @@ public class GpsMainActivity extends AppCompatActivity
      * The user is prompted for the content of the <name> tag. If a valid
      * description is given, the logging service starts in single point mode.
      */
-    private void annotate() {
+    public void annotate() {
 
         if (!preferenceHelper.shouldLogToCSV() && !preferenceHelper.shouldLogToGpx() && !preferenceHelper.shouldLogToKml()
                 && !preferenceHelper.shouldLogToCustomUrl() && !preferenceHelper.shouldLogToGeoJSON()) {
