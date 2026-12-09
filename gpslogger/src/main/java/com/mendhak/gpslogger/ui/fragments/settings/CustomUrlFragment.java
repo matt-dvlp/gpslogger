@@ -41,6 +41,7 @@ import com.mendhak.gpslogger.common.PreferenceNames;
 import com.mendhak.gpslogger.common.Strings;
 import com.mendhak.gpslogger.common.network.Networks;
 import com.mendhak.gpslogger.common.network.ServerType;
+import com.mendhak.gpslogger.ping.DestinationsActivity;
 import com.mendhak.gpslogger.common.slf4j.Logs;
 import com.mendhak.gpslogger.senders.PreferenceValidator;
 import com.mendhak.gpslogger.ui.Dialogs;
@@ -73,8 +74,9 @@ public class CustomUrlFragment extends PreferenceFragmentCompat implements
 
 
 
+        // The link, method, body, headers and login now belong to a destination ("Share with"). This row only
+        // points there, so there is one place to set them and no second, hidden address.
         Preference urlPathPreference = findPreference(PreferenceNames.LOG_TO_URL_PATH);
-        urlPathPreference.setSummary(PreferenceHelper.getInstance().getCustomLoggingUrl());
         urlPathPreference.setOnPreferenceClickListener(this);
 
 
@@ -103,6 +105,13 @@ public class CustomUrlFragment extends PreferenceFragmentCompat implements
         if(!Strings.isNullOrEmpty(preferenceHelper.getCustomLoggingBasicAuthUsername())){
             findPreference("log_customurl_basicauth").setSummary(preferenceHelper.getCustomLoggingBasicAuthUsername() + ":" + preferenceHelper.getCustomLoggingBasicAuthPasswordForService().replaceAll(".","*"));
         }
+
+        // Hidden, not removed: other code still looks these preferences up. Destinations set them.
+        findPreference("log_customurl_enabled").setVisible(false);
+        findPreference(PreferenceNames.LOG_TO_URL_BODY).setVisible(false);
+        findPreference(PreferenceNames.LOG_TO_URL_HEADERS).setVisible(false);
+        findPreference(PreferenceNames.LOG_TO_URL_METHOD).setVisible(false);
+        findPreference("log_customurl_basicauth").setVisible(false);
 
 
     }
@@ -263,18 +272,7 @@ public class CustomUrlFragment extends PreferenceFragmentCompat implements
         }
 
         if(preference.getKey().equalsIgnoreCase(PreferenceNames.LOG_TO_URL_PATH)){
-            SimpleFormDialog.build()
-                    .title("URL")
-                    .neg(R.string.cancel)
-                    .pos(R.string.ok)
-                    .fields(
-                            Input.plain(PreferenceNames.LOG_TO_URL_PATH)
-                                    .text(preferenceHelper.getCustomLoggingUrl())
-                                    .inputType(InputType.TYPE_TEXT_FLAG_MULTI_LINE)
-                                    .validatePattern("[^\\n]+"," ")
-                                    .required()
-                    )
-                    .show(this, PreferenceNames.LOG_TO_URL_PATH);
+            startActivity(new Intent(getActivity(), DestinationsActivity.class));
             return true;
         }
 

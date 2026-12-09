@@ -638,4 +638,23 @@
     <string name="ping_dest_needs_url">Give it a name and a link</string>
     <string name="ping_stop_to_change">Stop sharing to change where it goes</string>
     <string name="ping_selected">Selected</string>
+    <string name="ping_dest_map">Map link (optional, to open the track)</string>
+    <string name="ping_stops">Stops</string>
+    <string name="ping_add_stop">Add a stop</string>
+    <string name="ping_stop_name">Stop name</string>
+    <string name="ping_stop_unnamed">(no name)</string>
+    <string name="ping_start_over">Start the route again</string>
+    <string name="ping_move_up">Move up</string>
+    <string name="ping_move_down">Move down</string>
+    <string name="ping_stops_empty">No stops yet. Add the places you will pass, in order.</string>
+    <string name="ping_stops_help">While you travel, \"Check in\" on the Share screen sends a point with the name of the next stop and moves on to the one after. Stops stay on this phone.</string>
+    <string name="ping_route">Route</string>
+    <string name="ping_check_in">Check in at %1$s</string>
+    <string name="ping_route_done">Route finished</string>
+    <string name="ping_btn_stops">Stops</string>
+    <string name="ping_open_in">Open in %1$s</string>
+    <string name="ping_track_sketch">Track so far</string>
+    <string name="ping_checked_in">Sent: %1$s</string>
+    <string name="ping_where_to_send">Where to send</string>
+    <string name="ping_where_to_send_summary">Set in the Share screen, under "Share with". Tap to open it.</string>
 </resources>

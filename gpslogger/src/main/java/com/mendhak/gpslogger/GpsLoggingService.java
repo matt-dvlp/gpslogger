@@ -52,6 +52,7 @@ import com.mendhak.gpslogger.common.slf4j.SessionLogcatAppender;
 import com.mendhak.gpslogger.loggers.FileLoggerFactory;
 import com.mendhak.gpslogger.loggers.Files;
 import com.mendhak.gpslogger.loggers.nmea.NmeaFileLogger;
+import com.mendhak.gpslogger.ping.PingTrack;
 import com.mendhak.gpslogger.senders.AlarmReceiver;
 import com.mendhak.gpslogger.senders.dawarich.DawarichManager;
 import com.mendhak.gpslogger.senders.FileSenderFactory;
@@ -653,6 +654,10 @@ public class GpsLoggingService extends Service  {
             LOG.error("Could not start GPSLoggingService in foreground. ", ex);
         }
 
+        if (!session.isStarted() && !session.isSinglePointMode()) {
+            // A new share starts a new sketch.
+            PingTrack.clear();
+        }
         session.setStarted(true);
 
         resetAutoSendTimersIfNecessary();
@@ -1423,6 +1428,7 @@ public class GpsLoggingService extends Service  {
         stopManagerAndResetAlarm();
         setupSignificantMotionSensor();
 
+        PingTrack.add(loc);
         EventBus.getDefault().post(new ServiceEvents.LocationUpdate(loc));
 
         if (session.isSinglePointMode()) {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ping "Share" screen, complete view: top bar, boards, how long / who with, big button, four actions. -->
+<!-- Ping "Share" screen, complete view: top bar, boards, how long / who with, big button, route, sketch, four actions. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -98,6 +98,84 @@
                     android:textSize="18sp"
                     android:textStyle="bold"/>
             </com.mendhak.gpslogger.ui.components.PingBoardView>
+
+            <!-- Route: the stops in order, and one button to check in at the next one -->
+            <LinearLayout
+                android:id="@+id/pingRouteCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/ping_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ping_route"
+                    android:textColor="@color/ping_muted"
+                    android:textSize="13sp"/>
+                <TextView
+                    android:id="@+id/pingRouteLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"
+                    android:textColor="@color/ping_text"
+                    android:textSize="16sp"/>
+                <TextView
+                    android:id="@+id/pingCheckIn"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/ping_button_bg"
+                    android:clickable="true"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:textColor="@color/ping_text_strong"
+                    android:textSize="17sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <!-- Track so far: a sketch with start, now and a scale bar -->
+            <LinearLayout
+                android:id="@+id/pingSketchCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/ping_card_bg"
+                android:orientation="vertical"
+                android:paddingLeft="14dp"
+                android:paddingTop="12dp"
+                android:paddingRight="14dp"
+                android:visibility="gone">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ping_track_sketch"
+                    android:textColor="@color/ping_muted"
+                    android:textSize="13sp"/>
+                <com.mendhak.gpslogger.ui.components.PingSketchView
+                    android:id="@+id/pingSketch"
+                    android:layout_width="match_parent"
+                    android:layout_height="170dp"
+                    android:contentDescription="@string/ping_track_sketch"/>
+                <TextView
+                    android:id="@+id/pingOpenMap"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:textColor="@color/ping_text_strong"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"/>
+            </LinearLayout>
 
             <!-- Before starting: who with -->
             <LinearLayout
@@ -234,10 +312,20 @@
                     android:id="@+id/cbtnOnePoint"
                     style="@style/PingButton"
                     android:text="@string/ping_btn_one_point"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
                 <TextView
                     android:id="@+id/cbtnSendLog"
                     style="@style/PingButton"
                     android:text="@string/ping_btn_send_log"/>
+                <TextView
+                    android:id="@+id/cbtnStops"
+                    style="@style/PingButton"
+                    android:text="@string/ping_btn_stops"/>
             </LinearLayout>
 
             <TextView

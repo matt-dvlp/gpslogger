@@ -2,6 +2,7 @@ package com.mendhak.gpslogger.ui.fragments.display;
 
 import android.app.TimePickerDialog;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -21,13 +22,21 @@ import com.mendhak.gpslogger.common.AutoStop;
 import com.mendhak.gpslogger.common.EventBusHook;
 import com.mendhak.gpslogger.common.PreferenceHelper;
 import com.mendhak.gpslogger.common.Session;
+import com.mendhak.gpslogger.common.events.CommandEvents;
 import com.mendhak.gpslogger.common.events.ServiceEvents;
 import com.mendhak.gpslogger.ping.Destination;
 import com.mendhak.gpslogger.ping.DestinationStore;
 import com.mendhak.gpslogger.ping.DestinationsActivity;
+import com.mendhak.gpslogger.ping.PingRoute;
 import com.mendhak.gpslogger.ping.PingStartChoice;
+import com.mendhak.gpslogger.ping.PingTrack;
+import com.mendhak.gpslogger.ping.StopsActivity;
+import com.mendhak.gpslogger.ui.components.PingSketchView;
 
 import java.util.Calendar;
+import java.util.List;
+
+import de.greenrobot.event.EventBus;
 
 /**
  * Ping's "Share" screen, complete view: a thin time bar, two boards (until when, sharing with), the
@@ -44,7 +53,10 @@ public class PingCompleteFragment extends GenericViewFragment {
     private TextView boardTimeLabel, boardTimeValue, boardWithLabel, boardWithValue, mainButton;
     private TextView cNoLimit, c30, c1h, c3h, c6h, cUntil;
     private TextView btnOnePoint, btnSendLog;
-    private LinearLayout withChips;
+    private LinearLayout withChips, routeCard, sketchCard;
+    private TextView routeLine, checkIn, openMap;
+    private PingSketchView sketch;
+    private PingRoute route;
 
     private final Runnable tick = new Runnable() {
         @Override
@@ -67,6 +79,7 @@ public class PingCompleteFragment extends GenericViewFragment {
         root = inflater.inflate(R.layout.fragment_ping_complete, container, false);
         skipHowLongDialog = true;
         store = new DestinationStore(getActivity());
+        route = new PingRoute(getActivity());
 
         topBar = root.findViewById(R.id.pingTopBar);
         boardWith = root.findViewById(R.id.pingBoardWith);
@@ -87,6 +100,12 @@ public class PingCompleteFragment extends GenericViewFragment {
         cUntil = root.findViewById(R.id.cUntil);
         btnOnePoint = root.findViewById(R.id.cbtnOnePoint);
         btnSendLog = root.findViewById(R.id.cbtnSendLog);
+        routeCard = root.findViewById(R.id.pingRouteCard);
+        routeLine = root.findViewById(R.id.pingRouteLine);
+        checkIn = root.findViewById(R.id.pingCheckIn);
+        sketchCard = root.findViewById(R.id.pingSketchCard);
+        sketch = root.findViewById(R.id.pingSketch);
+        openMap = root.findViewById(R.id.pingOpenMap);
 
         bindChoice(cNoLimit, 0);
         bindChoice(c30, 30);
@@ -164,7 +183,40 @@ public class PingCompleteFragment extends GenericViewFragment {
             }
         });
 
+        root.findViewById(R.id.cbtnStops).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(getActivity(), StopsActivity.class));
+            }
+        });
+        checkIn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String name = route.checkIn();
+                if (name != null && !name.isEmpty()) {
+                    // The stop's name travels as the note of one point.
+                    EventBus.getDefault().post(new CommandEvents.Annotate(name));
+                    Toast.makeText(getActivity(), getString(R.string.ping_checked_in, name), Toast.LENGTH_SHORT).show();
+                }
+                refresh();
+            }
+        });
+        openMap.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Destination d = store.selected();
+                if (d != null && !d.mapUrl.isEmpty()) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(d.mapUrl)));
+                    } catch (Exception e) {
+                        Toast.makeText(getActivity(), d.mapUrl, Toast.LENGTH_LONG).show();
+                    }
+                }
+            }
+        });
+
         refresh();
+        drawSketch();
         return root;
     }
 
@@ -198,6 +250,7 @@ public class PingCompleteFragment extends GenericViewFragment {
         super.onResume();
         handler.removeCallbacks(tick);
         refresh();
+        drawSketch();
         if (session.isStarted()) {
             handler.postDelayed(tick, 1000);
         }
@@ -221,6 +274,7 @@ public class PingCompleteFragment extends GenericViewFragment {
     public void onEventMainThread(ServiceEvents.LoggingStatus loggingStatus) {
         handler.removeCallbacks(tick);
         refresh();
+        drawSketch();
         if (loggingStatus.loggingStarted) {
             handler.postDelayed(tick, 1000);
         }
@@ -229,6 +283,7 @@ public class PingCompleteFragment extends GenericViewFragment {
     @EventBusHook
     public void onEventMainThread(ServiceEvents.LocationUpdate locationUpdate) {
         refresh();
+        drawSketch();
     }
 
     @EventBusHook
@@ -288,6 +343,7 @@ public class PingCompleteFragment extends GenericViewFragment {
                 public void onClick(View v) {
                     store.select(d);
                     refresh();
+                    drawSketch();
                 }
             });
         }
@@ -296,6 +352,7 @@ public class PingCompleteFragment extends GenericViewFragment {
             public void onClick(View v) {
                 store.select(null);
                 refresh();
+                drawSketch();
             }
         });
     }
@@ -309,6 +366,55 @@ public class PingCompleteFragment extends GenericViewFragment {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, (int) (48 * density));
         lp.setMargins((int) (3 * density), (int) (4 * density), (int) (3 * density), (int) (4 * density));
         withChips.addView(chip, lp);
+    }
+
+    private void drawRoute() {
+        List<PingRoute.Stop> stops = route.list();
+        if (stops.isEmpty()) {
+            routeCard.setVisibility(View.GONE);
+            return;
+        }
+        routeCard.setVisibility(View.VISIBLE);
+        int next = PingRoute.nextIndex(stops);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < stops.size(); i++) {
+            PingRoute.Stop stop = stops.get(i);
+            if (i > 0) {
+                sb.append("  ›  ");
+            }
+            // State is in the symbol, not only the colour.
+            sb.append(stop.doneAt > 0 ? "✓ " : (i == next ? "● " : "○ "));
+            sb.append(stop.name.isEmpty() ? getString(R.string.ping_stop_unnamed) : stop.name);
+        }
+        routeLine.setText(sb.toString());
+        if (next < 0) {
+            checkIn.setText(R.string.ping_route_done);
+            checkIn.setEnabled(false);
+            checkIn.setAlpha(0.5f);
+        } else {
+            checkIn.setText(getString(R.string.ping_check_in, stops.get(next).name));
+            checkIn.setEnabled(true);
+            checkIn.setAlpha(1f);
+        }
+    }
+
+    private void drawSketch() {
+        if (!isAdded() || root == null) {
+            return;
+        }
+        List<double[]> points = PingTrack.read();
+        if (points.isEmpty()) {
+            sketchCard.setVisibility(View.GONE);
+            return;
+        }
+        sketchCard.setVisibility(View.VISIBLE);
+        sketch.setPoints(points);
+        Destination d = store.selected();
+        boolean canOpen = d != null && !d.mapUrl.isEmpty() && preferenceHelper.shouldLogToCustomUrl();
+        openMap.setVisibility(canOpen ? View.VISIBLE : View.GONE);
+        if (canOpen) {
+            openMap.setText(getString(R.string.ping_open_in, d.name));
+        }
     }
 
     private void refresh() {
@@ -328,6 +434,7 @@ public class PingCompleteFragment extends GenericViewFragment {
         idleHowLong.setVisibility(started ? View.GONE : View.VISIBLE);
         changeTimer.setVisibility(started ? View.VISIBLE : View.GONE);
         boardWith.setVisibility(started ? View.VISIBLE : View.GONE);
+        drawRoute();
 
         // The time bar: share of the time that is left, full with no limit, nothing when not sharing.
         float fraction = 0f;

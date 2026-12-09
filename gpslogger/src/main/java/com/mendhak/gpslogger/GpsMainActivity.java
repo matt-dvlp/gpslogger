@@ -933,7 +933,8 @@ public class GpsMainActivity extends AppCompatActivity
                         launchPreferenceScreen(MainPreferenceActivity.PREFERENCE_FRAGMENTS.SFTP);
                         break;
                     case 1020:
-                        launchPreferenceScreen(MainPreferenceActivity.PREFERENCE_FRAGMENTS.CUSTOMURL);
+                        // Destinations replace the old single URL; its leftover options are reached from Settings.
+                        startActivity(new Intent(GpsMainActivity.this, com.mendhak.gpslogger.ping.DestinationsActivity.class));
                         break;
                     case 1021:
                         launchPreferenceScreen(MainPreferenceActivity.PREFERENCE_FRAGMENTS.HTTPFILEUPLOAD);

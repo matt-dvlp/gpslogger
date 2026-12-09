@@ -23,7 +23,8 @@
     <Preference
         android:key="log_customurl_url"
         android:singleLine="true"
-        android:title="URL"
+        android:summary="@string/ping_where_to_send_summary"
+        android:title="@string/ping_where_to_send"
         app:iconSpaceReserved="false" />
 
     <Preference

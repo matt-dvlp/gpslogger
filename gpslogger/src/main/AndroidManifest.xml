@@ -99,6 +99,12 @@
             android:exported="false" />
 
         <activity
+            android:name="com.mendhak.gpslogger.ping.StopsActivity"
+            android:label="@string/ping_stops"
+            android:parentActivityName=".GpsMainActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".MainPreferenceActivity"
             android:label="@string/settings_screen_name"
             android:parentActivityName=".GpsMainActivity"
