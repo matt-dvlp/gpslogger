@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tab icon and label: bright when selected, muted otherwise. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:color="@color/ping_text_strong"/>
+    <item android:color="@color/ping_muted"/>
+</selector>

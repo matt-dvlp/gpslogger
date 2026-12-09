@@ -34,7 +34,10 @@
         <item name="material_drawer_header_selection_text">@color/primaryColorLight</item>
         <item name="material_drawer_selected">@color/divider</item>
 
-        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorSurface">@color/ping_card</item>
+        <item name="android:windowBackground">@drawable/ping_background</item>
+        <item name="android:textColorPrimary">@color/ping_text</item>
+        <item name="android:textColorSecondary">@color/ping_muted</item>
     </style>
 
     <!-- used by shortcut creation dialog -->
@@ -49,24 +52,24 @@
     </style>
 
     <!--    See values-night/styles.xml for dark theme overridden values.-->
-    <color name="primaryColor">#607d8b</color>
-    <color name="primaryColorDark">#455a64</color>
-    <color name="accentColor">#448aff</color>
-    <color name="errorColor">#FF5252</color>
-    <color name="warningColor">#ffbd60</color>
-    <color name="accentColorComplementary">#4CAF50</color>
-    <color name="primaryColorLight">#ffdee7eb</color>
-    <color name="primaryColorText">#212121</color>
-    <color name="secondaryColorText">#727272</color>
+    <color name="primaryColor">@color/ping_card</color>
+    <color name="primaryColorDark">@color/ping_bg_top</color>
+    <color name="accentColor">@color/ping_green</color>
+    <color name="errorColor">@color/ping_error</color>
+    <color name="warningColor">@color/ping_warn</color>
+    <color name="accentColorComplementary">@color/ping_green</color>
+    <color name="primaryColorLight">@color/ping_text</color>
+    <color name="primaryColorText">@color/ping_text</color>
+    <color name="secondaryColorText">@color/ping_muted</color>
     <color name="icons">#FFFFFF</color>
-    <color name="divider">#B6B6B6</color>
+    <color name="divider">@color/ping_card_border</color>
     <color name="golden">#ffff8100</color>
 
 
     <color name="colorPrimaryBlack">#000000</color>
     <color name="colorPrimaryBlackDark">#000000</color>
     <color name="colorAccentBlack">#427add</color>
-    <color name="surfaceDark">#121212</color>
+    <color name="surfaceDark">@color/ping_bg_top</color>
 
 
 </resources>

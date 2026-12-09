@@ -161,6 +161,7 @@ public class GpsMainActivity extends AppCompatActivity
 
         setUpToolbar();
         setUpNavigationDrawer(savedInstanceState);
+        setUpTabBar();
 
         loadDefaultFragmentView();
         handleVersionChanges();
@@ -1044,6 +1045,60 @@ public class GpsMainActivity extends AppCompatActivity
         return preferenceHelper.getUserSelectedNavigationItem();
     }
 
+    /**
+     * The bottom bar: Share (the simple view), Log (the log view) and Settings (opens the settings screen).
+     * It sits on top of the existing view switch, so nothing else needs to change.
+     */
+    private void setUpTabBar() {
+        View tabShare = findViewById(R.id.tabShare);
+        View tabLog = findViewById(R.id.tabLog);
+        View tabSettings = findViewById(R.id.tabSettings);
+
+        tabShare.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showViewFromTab(0);
+            }
+        });
+        tabLog.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showViewFromTab(3);
+            }
+        });
+        tabSettings.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                launchPreferenceScreen(MainPreferenceActivity.PREFERENCE_FRAGMENTS.GENERAL);
+            }
+        });
+
+        updateTabBar(getUserSelectedNavigationItem());
+    }
+
+    private void showViewFromTab(int position) {
+        if (getUserSelectedNavigationItem() == position) {
+            return;
+        }
+        if (getSupportActionBar() != null) {
+            // Moves the view switch, which calls onNavigationItemSelected and loads the view.
+            getSupportActionBar().setSelectedNavigationItem(position);
+        } else {
+            onNavigationItemSelected(position, position);
+        }
+    }
+
+    /** Highlights Log for the log view and Share for every other view. */
+    private void updateTabBar(int position) {
+        View tabShare = findViewById(R.id.tabShare);
+        View tabLog = findViewById(R.id.tabLog);
+        if (tabShare == null || tabLog == null) {
+            return;
+        }
+        tabShare.setSelected(position != 3);
+        tabLog.setSelected(position == 3);
+    }
+
     private void loadDefaultFragmentView() {
         int currentSelectedPosition = getUserSelectedNavigationItem();
         loadFragmentView(currentSelectedPosition);
@@ -1086,6 +1141,7 @@ public class GpsMainActivity extends AppCompatActivity
     public boolean onNavigationItemSelected(int position, long itemId) {
         preferenceHelper.setUserSelectedNavigationItem(position);
         loadFragmentView(position);
+        updateTabBar(position);
         return true;
     }
 

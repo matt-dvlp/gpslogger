@@ -296,21 +296,9 @@ public class Systems {
     }
 
     public static void setAppTheme(String appThemeSetting){
-
-        if(appThemeSetting.equalsIgnoreCase("system")){
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-            } else {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_AUTO_BATTERY);
-            }
-        }
-        else if(appThemeSetting.equalsIgnoreCase("light")){
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-        }
-        else{
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-        }
-
+        // Ping has only the dark theme for now. A light theme will be another set of colours with the
+        // same names (see res/values/ping_theme.xml); until then the old setting is ignored.
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
     }
 
     /**
