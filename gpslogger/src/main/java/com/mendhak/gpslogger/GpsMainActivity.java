@@ -1070,7 +1070,8 @@ public class GpsMainActivity extends AppCompatActivity
         tabSettings.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                launchPreferenceScreen(MainPreferenceActivity.PREFERENCE_FRAGMENTS.GENERAL);
+                // For now the drawer is the list of every settings page (general, logging, where to send...).
+                toggleDrawer();
             }
         });
 
@@ -1099,10 +1100,21 @@ public class GpsMainActivity extends AppCompatActivity
         tabShare.setSelected(position != 3);
         tabLog.setSelected(position == 3);
 
-        // The new Share screen has its own Note / One point / Send log buttons.
+        // The new Share screen has its own Note / One point / Send log buttons and needs no old top bar.
+        boolean ping = (position == 0);
         View bottomToolbar = findViewById(R.id.toolbarBottom);
         if (bottomToolbar != null) {
-            bottomToolbar.setVisibility(position == 0 ? View.GONE : View.VISIBLE);
+            bottomToolbar.setVisibility(ping ? View.GONE : View.VISIBLE);
+        }
+        View topToolbar = findViewById(R.id.toolbar);
+        if (topToolbar != null) {
+            topToolbar.setVisibility(ping ? View.GONE : View.VISIBLE);
+        }
+        View container = findViewById(R.id.container);
+        if (container != null && container.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams) {
+            android.view.ViewGroup.MarginLayoutParams lp = (android.view.ViewGroup.MarginLayoutParams) container.getLayoutParams();
+            lp.topMargin = ping ? 0 : (int) (55 * getResources().getDisplayMetrics().density);
+            container.setLayoutParams(lp);
         }
     }
 
