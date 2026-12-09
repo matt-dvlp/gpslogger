@@ -597,7 +597,7 @@
     <string name="ping_chip_3h">3 h</string>
     <string name="ping_chip_until">Until…</string>
     <string name="ping_chip_until_at">Until %1$s</string>
-    <string name="ping_chip_change">Change timer</string>
+    <string name="ping_chip_change">Timer</string>
     <string name="ping_chip_plus30">+30 min</string>
     <string name="ping_chip_plus1h">+1 h</string>
     <string name="ping_share_with">Share with</string>
@@ -606,4 +606,36 @@
     <string name="ping_btn_note">Note</string>
     <string name="ping_btn_one_point">One point</string>
     <string name="ping_btn_send_log">Send log</string>
+    <string name="ping_complete_view">Complete view</string>
+    <string name="ping_simple_view">Simple view</string>
+    <string name="ping_how_long">How long?</string>
+    <string name="ping_chip_30m">30 min</string>
+    <string name="ping_chip_6h">6 h</string>
+    <string name="ping_change_the_timer">Change the timer</string>
+    <string name="ping_until">Until</string>
+    <string name="ping_since_label">Since</string>
+    <string name="ping_sharing_with">Sharing with</string>
+    <string name="ping_logging_to">Logging to</string>
+    <string name="ping_left_h">%1$d h left</string>
+    <string name="ping_left_hm">%1$d h %2$02d min left</string>
+    <string name="ping_left_m">%1$d min left</string>
+    <string name="ping_left_less_than_min">&lt;1 min left</string>
+    <string name="ping_add_destination">Add destination</string>
+    <string name="ping_edit">Edit</string>
+    <string name="ping_log_only_hint">Save on the phone, send nowhere</string>
+    <string name="ping_destinations_help" formatted="false">A destination is a name and a link. Pick one before you start; it cannot be changed while sharing. To send notes, end the link with &amp;note=%DESC.</string>
+    <string name="ping_dest_name">Name</string>
+    <string name="ping_dest_url">Link (URL)</string>
+    <string name="ping_dest_method">Method</string>
+    <string name="ping_dest_body">Body (POST only)</string>
+    <string name="ping_dest_headers">Headers</string>
+    <string name="ping_dest_user">Username</string>
+    <string name="ping_dest_password">Password</string>
+    <string name="ping_save">Save</string>
+    <string name="ping_cancel">Cancel</string>
+    <string name="ping_delete">Delete</string>
+    <string name="ping_delete_confirm">Delete %1$s?</string>
+    <string name="ping_dest_needs_url">Give it a name and a link</string>
+    <string name="ping_stop_to_change">Stop sharing to change where it goes</string>
+    <string name="ping_selected">Selected</string>
 </resources>

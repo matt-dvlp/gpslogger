@@ -1,6 +1,7 @@
 package com.mendhak.gpslogger.ui.fragments.display;
 
 import android.app.TimePickerDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -14,7 +15,6 @@ import android.widget.TimePicker;
 import android.widget.Toast;
 
 import com.mendhak.gpslogger.GpsMainActivity;
-import com.mendhak.gpslogger.MainPreferenceActivity;
 import com.mendhak.gpslogger.R;
 import com.mendhak.gpslogger.common.AutoStop;
 import com.mendhak.gpslogger.common.EventBusHook;
@@ -22,6 +22,9 @@ import com.mendhak.gpslogger.common.PreferenceHelper;
 import com.mendhak.gpslogger.common.Session;
 import com.mendhak.gpslogger.common.events.CommandEvents;
 import com.mendhak.gpslogger.common.events.ServiceEvents;
+import com.mendhak.gpslogger.ping.DestinationStore;
+import com.mendhak.gpslogger.ping.DestinationsActivity;
+import com.mendhak.gpslogger.ping.PingStartChoice;
 import com.mendhak.gpslogger.ui.components.PingRingView;
 
 import java.util.Calendar;
@@ -45,9 +48,7 @@ public class PingShareFragment extends GenericViewFragment {
     private TextView chipNoLimit, chipOneHour, chipThreeHours, chipUntil;
     private TextView btnOnePoint, btnSendLog;
 
-    // The choice for the next session: minutes, or a time of day, or neither (no limit).
-    private int chosenMinutes = 0;
-    private String chosenAt = "";
+    private DestinationStore store;
 
     private final Runnable tick = new Runnable() {
         @Override
@@ -71,6 +72,7 @@ public class PingShareFragment extends GenericViewFragment {
 
         // The chips already ask "how long", so the question list must not appear as well.
         skipHowLongDialog = true;
+        store = new DestinationStore(getActivity());
 
         state = root.findViewById(R.id.pingState);
         ring = root.findViewById(R.id.pingRing);
@@ -158,7 +160,14 @@ public class PingShareFragment extends GenericViewFragment {
         root.findViewById(R.id.pingShareRow).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                main().launchPreferenceScreen(MainPreferenceActivity.PREFERENCE_FRAGMENTS.CUSTOMURL);
+                startActivity(new Intent(getActivity(), DestinationsActivity.class));
+            }
+        });
+
+        root.findViewById(R.id.pingCompleteLink).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                main().showView(1);
             }
         });
 
@@ -218,8 +227,7 @@ public class PingShareFragment extends GenericViewFragment {
     // ---- actions -------------------------------------------------------------------------------
 
     private void choose(int minutes, String at) {
-        chosenMinutes = minutes;
-        chosenAt = at;
+        PingStartChoice.choose(minutes, at);
         refresh();
     }
 
@@ -235,14 +243,8 @@ public class PingShareFragment extends GenericViewFragment {
     }
 
     private void startSharing() {
-        if (chosenMinutes > 0 || !chosenAt.isEmpty()) {
-            preferenceHelper.setNextAutoStopRequest(chosenMinutes, chosenAt);
-        } else {
-            preferenceHelper.clearNextAutoStopRequest();
-        }
         // The choice is used up by this session; the next one starts from "No limit" again.
-        chosenMinutes = 0;
-        chosenAt = "";
+        PingStartChoice.applyAndForget();
         requestToggleLogging();
     }
 
@@ -302,17 +304,17 @@ public class PingShareFragment extends GenericViewFragment {
         long deadline = started ? preferenceHelper.getAutoStopDeadline() : 0;
 
         // Destination
-        shareWith.setText(sending ? R.string.ping_custom_url : R.string.ping_log_only);
+        shareWith.setText(store.currentName(getActivity()));
 
         // Chips
         idleChips.setVisibility(started ? View.GONE : View.VISIBLE);
         liveChips.setVisibility(started ? View.VISIBLE : View.GONE);
-        chipNoLimit.setSelected(chosenMinutes == 0 && chosenAt.isEmpty());
-        chipOneHour.setSelected(chosenMinutes == 60);
-        chipThreeHours.setSelected(chosenMinutes == 180);
-        boolean untilChosen = !chosenAt.isEmpty();
+        chipNoLimit.setSelected(PingStartChoice.isNoLimit());
+        chipOneHour.setSelected(PingStartChoice.minutes() == 60);
+        chipThreeHours.setSelected(PingStartChoice.minutes() == 180);
+        boolean untilChosen = !PingStartChoice.at().isEmpty();
         chipUntil.setSelected(untilChosen);
-        chipUntil.setText(untilChosen ? getString(R.string.ping_chip_until_at, chosenAt) : getString(R.string.ping_chip_until));
+        chipUntil.setText(untilChosen ? getString(R.string.ping_chip_until_at, PingStartChoice.at()) : getString(R.string.ping_chip_until));
 
         // Actions that only make sense in one state (same rules as the old bottom toolbar)
         btnOnePoint.setEnabled(!started);

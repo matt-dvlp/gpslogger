@@ -93,6 +93,12 @@
         </activity>
 
         <activity
+            android:name="com.mendhak.gpslogger.ping.DestinationsActivity"
+            android:label="@string/ping_share_with"
+            android:parentActivityName=".GpsMainActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".MainPreferenceActivity"
             android:label="@string/settings_screen_name"
             android:parentActivityName=".GpsMainActivity"

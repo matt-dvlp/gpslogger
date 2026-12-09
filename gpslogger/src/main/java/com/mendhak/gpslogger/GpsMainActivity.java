@@ -101,6 +101,7 @@ import com.mendhak.gpslogger.ui.fragments.display.GpsBigViewFragment;
 import com.mendhak.gpslogger.ui.fragments.display.GpsDetailedViewFragment;
 import com.mendhak.gpslogger.ui.fragments.display.GpsLogViewFragment;
 import com.mendhak.gpslogger.ui.fragments.display.GpsSimpleViewFragment;
+import com.mendhak.gpslogger.ui.fragments.display.PingCompleteFragment;
 import com.mendhak.gpslogger.ui.fragments.display.PingShareFragment;
 import com.mikepenz.materialdrawer.AccountHeader;
 import com.mikepenz.materialdrawer.AccountHeaderBuilder;
@@ -1076,6 +1077,75 @@ public class GpsMainActivity extends AppCompatActivity
         });
 
         updateTabBar(getUserSelectedNavigationItem());
+        keepTabBarAboveSystemButtons();
+    }
+
+    private int tabBarLift = 0;
+
+    /**
+     * The bottom bar must never sit behind the phone's own navigation buttons. Android hands the app the size of
+     * those buttons at its own moments (not always before the first draw, not always after the screen dims), so the
+     * bar checks where it really is: after every layout, it compares its bottom edge with the bottom of the
+     * visible screen and lifts itself, and what sits above it, by the difference.
+     */
+    private void keepTabBarAboveSystemButtons() {
+        final View tabBar = findViewById(R.id.pingTabBar);
+        if (tabBar == null) {
+            return;
+        }
+        tabBar.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
+            public void onGlobalLayout() {
+                liftTabBarIfCovered();
+            }
+        });
+    }
+
+    private void liftTabBarIfCovered() {
+        View tabBar = findViewById(R.id.pingTabBar);
+        if (tabBar == null || tabBar.getHeight() == 0) {
+            return;
+        }
+        int[] onScreen = new int[2];
+        tabBar.getLocationOnScreen(onScreen);
+        int tabBottom = onScreen[1] + tabBar.getHeight();
+
+        android.graphics.Rect visible = new android.graphics.Rect();
+        getWindow().getDecorView().getWindowVisibleDisplayFrame(visible);
+        if (visible.bottom <= 0) {
+            return;
+        }
+
+        int overlap = tabBottom - visible.bottom;
+        if (overlap > tabBottom / 4) {
+            // Far too big to be navigation buttons: the keyboard is up. Leave the bar alone.
+            return;
+        }
+        int newLift = Math.max(0, tabBarLift + overlap);
+        if (newLift == tabBarLift) {
+            return;
+        }
+        tabBarLift = newLift;
+
+        int base = (int) (56 * getResources().getDisplayMetrics().density);
+        setBottomMargin(tabBar, tabBarLift);
+        setBottomMargin(findViewById(R.id.container), base + tabBarLift);
+        setBottomMargin(findViewById(R.id.toolbarBottom), base + tabBarLift);
+    }
+
+    private void setBottomMargin(View view, int margin) {
+        if (view != null && view.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            if (lp.bottomMargin != margin) {
+                lp.bottomMargin = margin;
+                view.setLayoutParams(lp);
+            }
+        }
+    }
+
+    /** Switches the view (0 = simple Share, 1 = complete Share, 3 = log). Used by the links on the Share screens. */
+    public void showView(int position) {
+        showViewFromTab(position);
     }
 
     private void showViewFromTab(int position) {
@@ -1101,7 +1171,7 @@ public class GpsMainActivity extends AppCompatActivity
         tabLog.setSelected(position == 3);
 
         // The new Share screen has its own Note / One point / Send log buttons and needs no old top bar.
-        boolean ping = (position == 0);
+        boolean ping = (position == 0 || position == 1);
         View bottomToolbar = findViewById(R.id.toolbarBottom);
         if (bottomToolbar != null) {
             bottomToolbar.setVisibility(ping ? View.GONE : View.VISIBLE);
@@ -1132,7 +1202,7 @@ public class GpsMainActivity extends AppCompatActivity
                 transaction.replace(R.id.container, PingShareFragment.newInstance());
                 break;
             case 1:
-                transaction.replace(R.id.container, GpsDetailedViewFragment.newInstance());
+                transaction.replace(R.id.container, PingCompleteFragment.newInstance());
                 break;
             case 2:
                 transaction.replace(R.id.container, GpsBigViewFragment.newInstance());

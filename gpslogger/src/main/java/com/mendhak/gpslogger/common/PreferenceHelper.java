@@ -696,6 +696,10 @@ public class PreferenceHelper {
         return prefs.getBoolean(PreferenceNames.LOG_TO_URL, false);
     }
 
+    public void setShouldLogToCustomUrl(boolean enabled) {
+        prefs.edit().putBoolean(PreferenceNames.LOG_TO_URL, enabled).apply();
+    }
+
     @ProfilePreference(name=PreferenceNames.LOG_TO_URL_METHOD)
     public String getCustomLoggingHTTPMethod(){
         return prefs.getString(PreferenceNames.LOG_TO_URL_METHOD, "GET");
