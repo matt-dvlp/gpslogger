@@ -61,6 +61,9 @@ public class GeneralSettingsFragment extends PreferenceFragmentCompat implements
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // Ping has its own timer chips on the Share screen, so the old "ask how long when starting" question is not used.
+        findPreference(PreferenceNames.AUTO_STOP_ASK).setVisible(false);
+
         findPreference("enableDisableGps").setOnPreferenceClickListener(this);
         findPreference("debuglogtoemail").setOnPreferenceClickListener(this);
 

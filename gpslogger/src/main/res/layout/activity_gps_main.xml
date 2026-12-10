@@ -58,6 +58,17 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" >
         </FrameLayout>
+        <!-- Which build this is, so every screenshot shows it. Not clickable, over the top edge. -->
+        <TextView
+            android:id="@+id/pingBuildStamp"
+            android:layout_width="match_parent"
+            android:layout_height="18dp"
+            android:layout_gravity="top"
+            android:gravity="center"
+            android:clickable="false"
+            android:focusable="false"
+            android:textColor="@color/ping_muted"
+            android:textSize="10sp"/>
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbarBottom"
             android:layout_gravity="bottom"

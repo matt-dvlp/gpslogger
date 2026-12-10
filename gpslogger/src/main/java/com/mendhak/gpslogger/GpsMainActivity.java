@@ -52,6 +52,7 @@ import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.SpinnerAdapter;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResult;
@@ -1057,6 +1058,11 @@ public class GpsMainActivity extends AppCompatActivity
         View tabLog = findViewById(R.id.tabLog);
         View tabSettings = findViewById(R.id.tabSettings);
 
+        TextView buildStamp = (TextView) findViewById(R.id.pingBuildStamp);
+        if (buildStamp != null) {
+            buildStamp.setText(getString(R.string.ping_build_stamp, BuildConfig.PING_BUILD));
+        }
+
         tabShare.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -1153,11 +1159,17 @@ public class GpsMainActivity extends AppCompatActivity
         if (getUserSelectedNavigationItem() == position) {
             return;
         }
+        // Load the view straight away. The old top bar (with the view switch in it) is hidden on the Share screens,
+        // and a hidden switch never reports a change, so going through it left the links and the Log tab dead.
+        onNavigationItemSelected(position, position);
         if (getSupportActionBar() != null) {
-            // Moves the view switch, which calls onNavigationItemSelected and loads the view.
-            getSupportActionBar().setSelectedNavigationItem(position);
-        } else {
-            onNavigationItemSelected(position, position);
+            try {
+                // Keeps the switch in step for the screens that do show it. Its report arrives for a view that is
+                // already shown, and onNavigationItemSelected ignores that.
+                getSupportActionBar().setSelectedNavigationItem(position);
+            } catch (Exception ex) {
+                LOG.debug("Could not move the view switch", ex);
+            }
         }
     }
 
@@ -1184,7 +1196,7 @@ public class GpsMainActivity extends AppCompatActivity
         View container = findViewById(R.id.container);
         if (container != null && container.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams) {
             android.view.ViewGroup.MarginLayoutParams lp = (android.view.ViewGroup.MarginLayoutParams) container.getLayoutParams();
-            lp.topMargin = ping ? 0 : (int) (55 * getResources().getDisplayMetrics().density);
+            lp.topMargin = (int) ((ping ? 18 : 55) * getResources().getDisplayMetrics().density);
             container.setLayoutParams(lp);
         }
     }
@@ -1194,7 +1206,11 @@ public class GpsMainActivity extends AppCompatActivity
         loadFragmentView(currentSelectedPosition);
     }
 
+    /** The view on screen now (-1 = none yet), so the same view is not loaded twice. */
+    private int shownView = -1;
+
     private void loadFragmentView(int position){
+        shownView = position;
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
 
         switch (position) {
@@ -1230,7 +1246,9 @@ public class GpsMainActivity extends AppCompatActivity
     @Override
     public boolean onNavigationItemSelected(int position, long itemId) {
         preferenceHelper.setUserSelectedNavigationItem(position);
-        loadFragmentView(position);
+        if (position != shownView) {
+            loadFragmentView(position);
+        }
         updateTabBar(position);
         return true;
     }

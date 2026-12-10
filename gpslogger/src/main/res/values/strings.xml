@@ -35,7 +35,7 @@
     <string name="btn_stop_logging">Stop Logging</string>
 
 
-    <string name="gpslogger_still_running">GPSLogger is still running.</string>
+    <string name="gpslogger_still_running">Ping is running.</string>
 
     <string name="summary_loggingto">Logging to:</string>
     <string name="summary_loggingto_screen">screen only</string>
@@ -606,6 +606,7 @@
     <string name="ping_btn_note">Note</string>
     <string name="ping_btn_one_point">One point</string>
     <string name="ping_btn_send_log">Send log</string>
+    <string name="ping_build_stamp">Ping build %1$s</string>
     <string name="ping_complete_view">Complete view</string>
     <string name="ping_simple_view">Simple view</string>
     <string name="ping_how_long">How long?</string>

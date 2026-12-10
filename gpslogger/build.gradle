@@ -39,7 +39,13 @@ repositories {
 android {
     compileSdk 35
 
+    // Shown at the top of every screen, so a screenshot says which build it is. CI sets GITHUB_SHA.
+    def pingBuildTime = java.time.ZonedDateTime.now(java.time.ZoneOffset.UTC)
+            .format(java.time.format.DateTimeFormatter.ofPattern("d MMM HH:mm", Locale.ENGLISH))
+    def pingBuildSha = (System.getenv("GITHUB_SHA") ?: "local").take(7)
+
     defaultConfig {
+        buildConfigField "String", "PING_BUILD", "\"${pingBuildTime} UTC, ${pingBuildSha}\""
         applicationId "app.waymark.sender"
         minSdkVersion 21
 
