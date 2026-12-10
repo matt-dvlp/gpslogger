@@ -227,6 +227,10 @@ public class UploadSettingsFragment
             }
         });
 
+        // Not offered in Ping: their sign-in belongs to the original app (see the Ping to-do list).
+        findPreference(PreferenceNames.AUTOSEND_GOOGLE_DRIVE_ENABLED).setVisible(false);
+        findPreference(PreferenceNames.AUTOSEND_OSM_ENABLED).setVisible(false);
+
     }
 
     @Override
