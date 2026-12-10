@@ -260,7 +260,6 @@ public class DestinationsActivity extends AppCompatActivity {
 
         final EditText body = field(form, R.string.ping_dest_body, d.body, true, false);
         final EditText headers = field(form, R.string.ping_dest_headers, d.headers, true, false);
-        final EditText mapUrl = field(form, R.string.ping_dest_map, d.mapUrl, true, false);
         final EditText user = field(form, R.string.ping_dest_user, d.user, false, false);
         final EditText password = field(form, R.string.ping_dest_password, d.password, false, true);
 
@@ -296,7 +295,6 @@ public class DestinationsActivity extends AppCompatActivity {
                         d.method = methods[method.getSelectedItemPosition()];
                         d.body = body.getText().toString();
                         d.headers = headers.getText().toString();
-                        d.mapUrl = mapUrl.getText().toString().trim();
                         d.user = user.getText().toString().trim();
                         d.password = password.getText().toString();
                         store.save(d);

@@ -639,7 +639,6 @@
     <string name="ping_dest_needs_url">Give it a name and a link</string>
     <string name="ping_stop_to_change">Stop sharing to change where it goes</string>
     <string name="ping_selected">Selected</string>
-    <string name="ping_dest_map">Map link (optional, to open the track)</string>
     <string name="ping_stops">Stops</string>
     <string name="ping_add_stop">Add a stop</string>
     <string name="ping_stop_name">Stop name</string>
@@ -653,7 +652,21 @@
     <string name="ping_check_in">Check in at %1$s</string>
     <string name="ping_route_done">Route finished</string>
     <string name="ping_btn_stops">Stops</string>
-    <string name="ping_open_in">Open in %1$s</string>
+    <string name="ping_back_again">Press back again to exit</string>
+    <string name="ping_open_maps">Open in Maps</string>
+    <string name="ping_no_map_app">No map app found on this phone</string>
+    <string name="ping_freq_seconds">A point every %1$d s</string>
+    <string name="ping_freq_minutes">A point every %1$d min</string>
+    <string name="ping_freq_always">A point as often as possible</string>
+    <string name="ping_freq_distance">at least %1$s apart</string>
+    <string name="ping_stat_altitude">%1$s high</string>
+    <string name="ping_dur_s">%1$d s</string>
+    <string name="ping_dur_ms">%1$d min %2$02d s</string>
+    <string name="ping_dur_hm">%1$d h %2$02d min</string>
+    <plurals name="ping_stat_satellites">
+        <item quantity="one">%1$d satellite</item>
+        <item quantity="other">%1$d satellites</item>
+    </plurals>
     <string name="ping_track_sketch">Track so far</string>
     <string name="ping_checked_in">Sent: %1$s</string>
     <string name="ping_where_to_send">Where to send</string>

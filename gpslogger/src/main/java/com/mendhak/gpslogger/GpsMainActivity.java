@@ -650,12 +650,30 @@ public class GpsMainActivity extends AppCompatActivity
                 return true;
             }
 
+            // Complete view and Log go back to the Share screen first.
+            if (shownView > 0) {
+                showView(0);
+                return true;
+            }
+
+            // On the Share screen, a second press within two seconds leaves the app. Leaving only closes the
+            // screen; a running share keeps going in the background.
+            long now = android.os.SystemClock.elapsedRealtime();
+            if (now - lastBackPress > 2000) {
+                lastBackPress = now;
+                Toast.makeText(this, R.string.ping_back_again, Toast.LENGTH_SHORT).show();
+                return true;
+            }
+
             removeFragmentsAndActionBar();
             finish();
         }
 
         return super.onKeyDown(keyCode, event);
     }
+
+    /** Time of the last Back press on the Share screen (for press-twice-to-exit). */
+    private long lastBackPress = 0;
 
     private void removeFragmentsAndActionBar(){
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
@@ -882,7 +900,6 @@ public class GpsMainActivity extends AppCompatActivity
 
         materialDrawer.addItem(new DividerDrawerItem());
 
-        materialDrawer.addItem(GpsLoggerDrawerItem.newPrimary(R.string.menu_faq, null, R.drawable.helpfaq, 9000));
         materialDrawer.addItem(GpsLoggerDrawerItem.newPrimary(R.string.menu_exit, null, R.drawable.exit, 9001));
 
         // Just adding some space
@@ -941,9 +958,6 @@ public class GpsMainActivity extends AppCompatActivity
                         break;
                     case 1022:
                         launchPreferenceScreen(MainPreferenceActivity.PREFERENCE_FRAGMENTS.DAWARICH);
-                        break;
-                    case 9000:
-                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://gpslogger.app")));
                         break;
                     case 9001:
                         EventBus.getDefault().post(new CommandEvents.RequestStartStop(false));

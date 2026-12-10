@@ -17,8 +17,6 @@ public class Destination {
     public String headers = "";
     public String user = "";
     public String password = "";
-    /** Optional page that shows the track (for the «Open in …» link). Typed on the phone, never in the code. */
-    public String mapUrl = "";
 
     public JSONObject toJson() throws JSONException {
         JSONObject o = new JSONObject();
@@ -30,7 +28,6 @@ public class Destination {
         o.put("headers", headers);
         o.put("user", user);
         o.put("password", password);
-        o.put("mapUrl", mapUrl);
         return o;
     }
 
@@ -44,7 +41,6 @@ public class Destination {
         d.headers = o.optString("headers", "");
         d.user = o.optString("user", "");
         d.password = o.optString("password", "");
-        d.mapUrl = o.optString("mapUrl", "");
         return d;
     }
 

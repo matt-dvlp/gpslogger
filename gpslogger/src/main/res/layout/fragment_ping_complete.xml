@@ -99,6 +99,25 @@
                     android:textStyle="bold"/>
             </com.mendhak.gpslogger.ui.components.PingBoardView>
 
+            <!-- Small facts: satellites, height, time (sharing) and how often a point is sent -->
+            <TextView
+                android:id="@+id/pingStatsLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:textColor="@color/ping_muted"
+                android:textSize="13sp"
+                android:visibility="gone"/>
+            <TextView
+                android:id="@+id/pingFreqLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="@color/ping_muted"
+                android:textSize="13sp"/>
+
             <!-- Route: the stops in order, and one button to check in at the next one -->
             <LinearLayout
                 android:id="@+id/pingRouteCard"
@@ -171,6 +190,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
+                    android:text="@string/ping_open_maps"
                     android:textColor="@color/ping_text_strong"
                     android:textSize="15sp"
                     android:textStyle="bold"

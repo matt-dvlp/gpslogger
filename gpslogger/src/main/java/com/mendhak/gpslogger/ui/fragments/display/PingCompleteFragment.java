@@ -1,6 +1,7 @@
 package com.mendhak.gpslogger.ui.fragments.display;
 
 import android.app.TimePickerDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -22,6 +23,7 @@ import com.mendhak.gpslogger.common.AutoStop;
 import com.mendhak.gpslogger.common.EventBusHook;
 import com.mendhak.gpslogger.common.PreferenceHelper;
 import com.mendhak.gpslogger.common.Session;
+import com.mendhak.gpslogger.common.Strings;
 import com.mendhak.gpslogger.common.events.CommandEvents;
 import com.mendhak.gpslogger.common.events.ServiceEvents;
 import com.mendhak.gpslogger.ping.Destination;
@@ -35,6 +37,7 @@ import com.mendhak.gpslogger.ui.components.PingSketchView;
 
 import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 
 import de.greenrobot.event.EventBus;
 
@@ -54,7 +57,9 @@ public class PingCompleteFragment extends GenericViewFragment {
     private TextView cNoLimit, c30, c1h, c3h, c6h, cUntil;
     private TextView btnOnePoint, btnSendLog;
     private LinearLayout withChips, routeCard, sketchCard;
-    private TextView routeLine, checkIn, openMap;
+    private TextView routeLine, checkIn, openMap, statsLine, freqLine;
+    /** Satellites in view, from the service (-1 = not heard yet). */
+    private int satellites = -1;
     private PingSketchView sketch;
     private PingRoute route;
     private boolean checkInPending = false;
@@ -114,6 +119,8 @@ public class PingCompleteFragment extends GenericViewFragment {
         sketchCard = root.findViewById(R.id.pingSketchCard);
         sketch = root.findViewById(R.id.pingSketch);
         openMap = root.findViewById(R.id.pingOpenMap);
+        statsLine = root.findViewById(R.id.pingStatsLine);
+        freqLine = root.findViewById(R.id.pingFreqLine);
 
         bindChoice(cNoLimit, 0);
         bindChoice(c30, 30);
@@ -227,17 +234,11 @@ public class PingCompleteFragment extends GenericViewFragment {
         openMap.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Destination d = store.selected();
-                if (d != null && !d.mapUrl.isEmpty()) {
-                    try {
-                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(d.mapUrl)));
-                    } catch (Exception e) {
-                        Toast.makeText(getActivity(), d.mapUrl, Toast.LENGTH_LONG).show();
-                    }
-                }
+                openInMaps();
             }
         });
 
+        drawFrequency();
         refresh();
         drawSketch();
         return root;
@@ -272,6 +273,7 @@ public class PingCompleteFragment extends GenericViewFragment {
     public void onResume() {
         super.onResume();
         handler.removeCallbacks(tick);
+        drawFrequency();
         refresh();
         drawSketch();
         if (session.isStarted()) {
@@ -312,6 +314,12 @@ public class PingCompleteFragment extends GenericViewFragment {
         }
         refresh();
         drawSketch();
+    }
+
+    @EventBusHook
+    public void onEventMainThread(ServiceEvents.SatellitesVisible satellitesVisible) {
+        satellites = satellitesVisible.satelliteCount;
+        refresh();
     }
 
     @EventBusHook
@@ -426,6 +434,85 @@ public class PingCompleteFragment extends GenericViewFragment {
         }
     }
 
+    /** Opens the phone's own map app on the last known position (a point only). */
+    private void openInMaps() {
+        double lat;
+        double lon;
+        if (session.isStarted() && session.hasValidLocation()) {
+            lat = session.getCurrentLatitude();
+            lon = session.getCurrentLongitude();
+        } else {
+            List<double[]> points = PingTrack.read();
+            if (points.isEmpty()) {
+                return;
+            }
+            double[] last = points.get(points.size() - 1);
+            lat = last[1];
+            lon = last[2];
+        }
+        // Locale.US keeps the decimal point a point whatever the phone's language.
+        String ll = String.format(Locale.US, "%.6f,%.6f", lat, lon);
+        Uri uri = Uri.parse("geo:" + ll + "?q=" + ll + "(" + Uri.encode("Ping") + ")");
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri));
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(getActivity(), R.string.ping_no_map_app, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** "A point every 60 s · at least 10 m apart" - how often the phone records, for reference. */
+    private void drawFrequency() {
+        int seconds = preferenceHelper.getMinimumLoggingInterval();
+        String text;
+        if (seconds <= 0) {
+            text = getString(R.string.ping_freq_always);
+        } else if (seconds >= 120 && seconds % 60 == 0) {
+            text = getString(R.string.ping_freq_minutes, seconds / 60);
+        } else {
+            text = getString(R.string.ping_freq_seconds, seconds);
+        }
+        int meters = preferenceHelper.getMinimumDistanceInterval();
+        if (meters > 0) {
+            text += " · " + getString(R.string.ping_freq_distance,
+                    Strings.getDistanceDisplay(getActivity(), meters, preferenceHelper.shouldDisplayImperialUnits(), true));
+        }
+        freqLine.setText(text);
+    }
+
+    /** "15 satellites · 78.9 m high · 12 min 07 s" while sharing; only the facts that are known. */
+    private void drawStats(boolean started) {
+        if (!started) {
+            statsLine.setVisibility(View.GONE);
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        if (satellites >= 0) {
+            sb.append(getResources().getQuantityString(R.plurals.ping_stat_satellites, satellites, satellites));
+        }
+        android.location.Location loc = session.getCurrentLocationInfo();
+        if (loc != null && loc.hasAltitude()) {
+            double altitude = Math.round(loc.getAltitude() * 10) / 10.0;
+            if (sb.length() > 0) {
+                sb.append(" · ");
+            }
+            sb.append(getString(R.string.ping_stat_altitude,
+                    Strings.getDistanceDisplay(getActivity(), altitude, preferenceHelper.shouldDisplayImperialUnits(), false)));
+        }
+        long seconds = Math.max(0, (System.currentTimeMillis() - session.getStartTimeStamp()) / 1000);
+        if (sb.length() > 0) {
+            sb.append(" · ");
+        }
+        if (seconds < 60) {
+            sb.append(getString(R.string.ping_dur_s, seconds));
+        } else if (seconds < 3600) {
+            sb.append(getString(R.string.ping_dur_ms, seconds / 60, seconds % 60));
+        } else {
+            sb.append(getString(R.string.ping_dur_hm, seconds / 3600, (seconds % 3600) / 60));
+        }
+        statsLine.setText(sb.toString());
+        statsLine.setVisibility(View.VISIBLE);
+    }
+
     private void drawSketch() {
         if (!isAdded() || root == null) {
             return;
@@ -437,12 +524,7 @@ public class PingCompleteFragment extends GenericViewFragment {
         }
         sketchCard.setVisibility(View.VISIBLE);
         sketch.setPoints(points);
-        Destination d = store.selected();
-        boolean canOpen = d != null && !d.mapUrl.isEmpty() && preferenceHelper.shouldLogToCustomUrl();
-        openMap.setVisibility(canOpen ? View.VISIBLE : View.GONE);
-        if (canOpen) {
-            openMap.setText(getString(R.string.ping_open_in, d.name));
-        }
+        openMap.setVisibility(View.VISIBLE);
     }
 
     private void refresh() {
@@ -463,6 +545,7 @@ public class PingCompleteFragment extends GenericViewFragment {
         changeTimer.setVisibility(started ? View.VISIBLE : View.GONE);
         boardWith.setVisibility(started ? View.VISIBLE : View.GONE);
         drawRoute();
+        drawStats(started);
 
         // The time bar: share of the time that is left, full with no limit, nothing when not sharing.
         float fraction = 0f;
