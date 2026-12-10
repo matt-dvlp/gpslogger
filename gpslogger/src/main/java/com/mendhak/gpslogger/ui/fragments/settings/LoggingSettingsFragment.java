@@ -129,6 +129,10 @@ public class LoggingSettingsFragment extends PreferenceFragmentCompat
                     }
                 });
 
+        // Where points are sent is chosen in "Share with" now. This second switch would turn sending on
+        // behind the Share screen's back, so it is hidden (the preference stays for other code).
+        findPreference(PreferenceNames.LOG_TO_URL).setVisible(false);
+
         findPreference(PreferenceNames.LOGGING_WRITE_TIME_WITH_OFFSET).setOnPreferenceChangeListener(this);
         setPreferenceTimeZoneOffsetSummary(preferenceHelper.shouldWriteTimeWithOffset());
 

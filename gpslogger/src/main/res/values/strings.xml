@@ -656,5 +656,7 @@
     <string name="ping_track_sketch">Track so far</string>
     <string name="ping_checked_in">Sent: %1$s</string>
     <string name="ping_where_to_send">Where to send</string>
-    <string name="ping_where_to_send_summary">Set in the Share screen, under "Share with". Tap to open it.</string>
+    <string name="ping_where_to_send_summary">Set in the Share screen, under \"Share with\". Tap to open it.</string>
+    <string name="ping_checked_in_local">Checked in: %1$s (saved on the phone only)</string>
+    <string name="ping_checked_in_no_note">Checked in: %1$s. This destination does not send notes: add &amp;note=%%DESC to its link.</string>
 </resources>

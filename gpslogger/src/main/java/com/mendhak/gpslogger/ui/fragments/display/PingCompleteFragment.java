@@ -57,6 +57,14 @@ public class PingCompleteFragment extends GenericViewFragment {
     private TextView routeLine, checkIn, openMap;
     private PingSketchView sketch;
     private PingRoute route;
+    private boolean checkInPending = false;
+    private final Runnable clearPending = new Runnable() {
+        @Override
+        public void run() {
+            checkInPending = false;
+            refresh();
+        }
+    };
 
     private final Runnable tick = new Runnable() {
         @Override
@@ -192,11 +200,26 @@ public class PingCompleteFragment extends GenericViewFragment {
         checkIn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                if (checkInPending) {
+                    return;
+                }
                 String name = route.checkIn();
                 if (name != null && !name.isEmpty()) {
                     // The stop's name travels as the note of one point.
                     EventBus.getDefault().post(new CommandEvents.Annotate(name));
-                    Toast.makeText(getActivity(), getString(R.string.ping_checked_in, name), Toast.LENGTH_SHORT).show();
+                    Destination d = store.selected();
+                    boolean sending = preferenceHelper.shouldLogToCustomUrl() && d != null;
+                    int message = R.string.ping_checked_in;
+                    if (!sending) {
+                        message = R.string.ping_checked_in_local;
+                    } else if (!d.url.contains("%DESC") && !d.body.contains("%DESC")) {
+                        message = R.string.ping_checked_in_no_note;
+                    }
+                    Toast.makeText(getActivity(), getString(message, name), Toast.LENGTH_LONG).show();
+                    // One check-in at a time: a second tap before the point is written would replace the note.
+                    checkInPending = true;
+                    handler.removeCallbacks(clearPending);
+                    handler.postDelayed(clearPending, 60000);
                 }
                 refresh();
             }
@@ -265,6 +288,7 @@ public class PingCompleteFragment extends GenericViewFragment {
     @Override
     public void onDestroyView() {
         handler.removeCallbacks(tick);
+        handler.removeCallbacks(clearPending);
         super.onDestroyView();
     }
 
@@ -282,6 +306,10 @@ public class PingCompleteFragment extends GenericViewFragment {
 
     @EventBusHook
     public void onEventMainThread(ServiceEvents.LocationUpdate locationUpdate) {
+        if (checkInPending) {
+            checkInPending = false;
+            handler.removeCallbacks(clearPending);
+        }
         refresh();
         drawSketch();
     }
@@ -393,8 +421,8 @@ public class PingCompleteFragment extends GenericViewFragment {
             checkIn.setAlpha(0.5f);
         } else {
             checkIn.setText(getString(R.string.ping_check_in, stops.get(next).name));
-            checkIn.setEnabled(true);
-            checkIn.setAlpha(1f);
+            checkIn.setEnabled(!checkInPending);
+            checkIn.setAlpha(checkInPending ? 0.5f : 1f);
         }
     }
 
