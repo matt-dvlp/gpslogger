@@ -195,6 +195,15 @@
                     android:textSize="15sp"
                     android:textStyle="bold"
                     android:visibility="gone"/>
+                <TextView
+                    android:id="@+id/pingMapSetting"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:textColor="@color/ping_muted"
+                    android:textSize="13sp"/>
             </LinearLayout>
 
             <!-- Before starting: who with -->

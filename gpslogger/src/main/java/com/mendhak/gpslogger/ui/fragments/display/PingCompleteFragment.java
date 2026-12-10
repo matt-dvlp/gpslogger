@@ -29,6 +29,7 @@ import com.mendhak.gpslogger.common.events.ServiceEvents;
 import com.mendhak.gpslogger.ping.Destination;
 import com.mendhak.gpslogger.ping.DestinationStore;
 import com.mendhak.gpslogger.ping.DestinationsActivity;
+import com.mendhak.gpslogger.ping.PingMapDialog;
 import com.mendhak.gpslogger.ping.PingRoute;
 import com.mendhak.gpslogger.ping.PingStartChoice;
 import com.mendhak.gpslogger.ping.PingTrack;
@@ -57,7 +58,7 @@ public class PingCompleteFragment extends GenericViewFragment {
     private TextView cNoLimit, c30, c1h, c3h, c6h, cUntil;
     private TextView btnOnePoint, btnSendLog;
     private LinearLayout withChips, routeCard, sketchCard;
-    private TextView routeLine, checkIn, openMap, statsLine, freqLine;
+    private TextView routeLine, checkIn, openMap, mapSetting, statsLine, freqLine;
     /** Satellites in view, from the service (-1 = not heard yet). */
     private int satellites = -1;
     private PingSketchView sketch;
@@ -119,6 +120,7 @@ public class PingCompleteFragment extends GenericViewFragment {
         sketchCard = root.findViewById(R.id.pingSketchCard);
         sketch = root.findViewById(R.id.pingSketch);
         openMap = root.findViewById(R.id.pingOpenMap);
+        mapSetting = root.findViewById(R.id.pingMapSetting);
         statsLine = root.findViewById(R.id.pingStatsLine);
         freqLine = root.findViewById(R.id.pingFreqLine);
 
@@ -235,6 +237,17 @@ public class PingCompleteFragment extends GenericViewFragment {
             @Override
             public void onClick(View v) {
                 openInMaps();
+            }
+        });
+        mapSetting.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                PingMapDialog.show(getActivity(), new Runnable() {
+                    @Override
+                    public void run() {
+                        drawSketch();
+                    }
+                });
             }
         });
 
@@ -525,6 +538,7 @@ public class PingCompleteFragment extends GenericViewFragment {
         sketchCard.setVisibility(View.VISIBLE);
         sketch.setPoints(points);
         openMap.setVisibility(View.VISIBLE);
+        mapSetting.setText(getString(R.string.ping_map_row, PingMapDialog.label(getActivity())));
     }
 
     private void refresh() {

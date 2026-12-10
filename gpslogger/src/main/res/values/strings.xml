@@ -667,6 +667,16 @@
         <item quantity="one">%1$d satellite</item>
         <item quantity="other">%1$d satellites</item>
     </plurals>
+    <string name="ping_map_row">Map: %1$s</string>
+    <string name="ping_map_title">Map under the track</string>
+    <string name="ping_map_off">No map (plain sketch)</string>
+    <string name="ping_map_osm">OpenStreetMap</string>
+    <string name="ping_map_own">Own map address</string>
+    <string name="ping_map_use">Use it</string>
+    <string name="ping_map_osm_note">The map pictures are downloaded from the public OpenStreetMap servers while this sketch is on screen, and kept on the phone for a week. That tells them roughly where you are (which part of the map you look at), nothing else. It is meant for light, personal use.</string>
+    <string name="ping_map_own_hint">https://…/{z}/{x}/{y}.png</string>
+    <string name="ping_map_own_note">The address of a map tile service you have an account with. Write {z}, {x} and {y} where the zoom, column and row go. Your key stays on this phone only.</string>
+    <string name="ping_map_own_bad">It must start with https:// and contain {z}, {x} and {y}.</string>
     <string name="ping_track_sketch">Track so far</string>
     <string name="ping_checked_in">Sent: %1$s</string>
     <string name="ping_where_to_send">Where to send</string>
