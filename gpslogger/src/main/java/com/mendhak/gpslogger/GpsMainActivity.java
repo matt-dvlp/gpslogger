@@ -55,6 +55,7 @@ import android.widget.SpinnerAdapter;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
@@ -161,6 +162,13 @@ public class GpsMainActivity extends AppCompatActivity
         Systems.setLocale(preferenceHelper.getUserSpecifiedLocale(), getBaseContext(),getResources());
 
         setContentView(R.layout.activity_gps_main);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                handleBack();
+            }
+        });
 
         setUpToolbar();
         setUpNavigationDrawer(savedInstanceState);
@@ -638,38 +646,42 @@ public class GpsMainActivity extends AppCompatActivity
      * Handles the hardware back-button press
      */
     public boolean onKeyDown(int keyCode, KeyEvent event) {
+        // Back arrives through the back dispatcher (see onCreate); this only covers old key-event paths.
+        if (keyCode == KeyEvent.KEYCODE_BACK) {
+            handleBack();
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
 
-        if (keyCode == KeyEvent.KEYCODE_BACK && session.isBoundToService()) {
+    /** Back: close the menu, then go to Share, then press twice to leave. */
+    private void handleBack() {
+        DrawerLayout drawerLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
+        if (drawerLayout.isDrawerOpen(Gravity.LEFT)) {
+            toggleDrawer();
+            return;
+        }
+
+        // Complete view and Log go back to the Share screen first.
+        if (shownView > 0) {
+            showView(0);
+            return;
+        }
+
+        // On the Share screen, a second press within two seconds leaves the app. Leaving only closes the
+        // screen; a running share keeps going in the background.
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (now - lastBackPress > 2000) {
+            lastBackPress = now;
+            Toast.makeText(this, R.string.ping_back_again, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (session.isBoundToService()) {
             stopAndUnbindServiceIfRequired();
         }
-
-        if(keyCode == KeyEvent.KEYCODE_BACK){
-            DrawerLayout drawerLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
-            if(drawerLayout.isDrawerOpen(Gravity.LEFT)){
-                toggleDrawer();
-                return true;
-            }
-
-            // Complete view and Log go back to the Share screen first.
-            if (shownView > 0) {
-                showView(0);
-                return true;
-            }
-
-            // On the Share screen, a second press within two seconds leaves the app. Leaving only closes the
-            // screen; a running share keeps going in the background.
-            long now = android.os.SystemClock.elapsedRealtime();
-            if (now - lastBackPress > 2000) {
-                lastBackPress = now;
-                Toast.makeText(this, R.string.ping_back_again, Toast.LENGTH_SHORT).show();
-                return true;
-            }
-
-            removeFragmentsAndActionBar();
-            finish();
-        }
-
-        return super.onKeyDown(keyCode, event);
+        removeFragmentsAndActionBar();
+        finish();
     }
 
     /** Time of the last Back press on the Share screen (for press-twice-to-exit). */

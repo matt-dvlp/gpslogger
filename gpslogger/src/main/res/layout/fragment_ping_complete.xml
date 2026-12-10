@@ -181,7 +181,7 @@
                 <com.mendhak.gpslogger.ui.components.PingSketchView
                     android:id="@+id/pingSketch"
                     android:layout_width="match_parent"
-                    android:layout_height="170dp"
+                    android:layout_height="90dp"
                     android:contentDescription="@string/ping_track_sketch"/>
                 <TextView
                     android:id="@+id/pingOpenMap"
@@ -205,6 +205,34 @@
                     android:textColor="@color/ping_muted"
                     android:textSize="13sp"/>
             </LinearLayout>
+
+            <!-- Start / Stop -->
+            <TextView
+                android:id="@+id/pingMainButton"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/ping_button_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:longClickable="true"
+                android:textColor="@color/ping_text_strong"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/pingChangeTimer"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="@string/ping_change_the_timer"
+                android:textColor="@color/ping_text"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:visibility="gone"/>
 
             <!-- Before starting: who with -->
             <LinearLayout
@@ -299,34 +327,6 @@
                         android:text="@string/ping_chip_until"/>
                 </LinearLayout>
             </LinearLayout>
-
-            <!-- Start / Stop -->
-            <TextView
-                android:id="@+id/pingMainButton"
-                android:layout_width="match_parent"
-                android:layout_height="64dp"
-                android:layout_marginTop="22dp"
-                android:background="@drawable/ping_button_bg"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:longClickable="true"
-                android:textColor="@color/ping_text_strong"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-
-            <TextView
-                android:id="@+id/pingChangeTimer"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:text="@string/ping_change_the_timer"
-                android:textColor="@color/ping_text"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:visibility="gone"/>
 
             <LinearLayout
                 android:layout_width="match_parent"

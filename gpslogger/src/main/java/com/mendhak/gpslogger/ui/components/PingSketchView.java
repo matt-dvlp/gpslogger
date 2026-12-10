@@ -134,7 +134,7 @@ public class PingSketchView extends View {
         if (points == null || points.isEmpty()) {
             return;
         }
-        float pad = 18f * density;
+        float pad = 8f * density;
         float w = getWidth() - 2 * pad;
         float h = getHeight() - 2 * pad - 14f * density;   // room for the scale bar
         if (w <= 0 || h <= 0) {
@@ -246,7 +246,7 @@ public class PingSketchView extends View {
         int n = 1 << zt;
         double tilePx = pxPerUnit / n;   // size of one tile on screen
         // The track is centred in the card area; use the same centre as the line.
-        float pad = 18f * density;
+        float pad = 8f * density;
         float cx = pad + (getWidth() - 2 * pad) / 2f;
         float cy = pad + (getHeight() - 2 * pad - 14f * density) / 2f;
 
