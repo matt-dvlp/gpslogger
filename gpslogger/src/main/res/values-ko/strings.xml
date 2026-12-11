@@ -23,7 +23,6 @@
     <string name="txt_travel_distance">이동 거리:</string>
     <string name="btn_start_logging">로깅 시작</string>
     <string name="btn_stop_logging">로깅 중지</string>
-    <string name="gpslogger_still_running">GPSLogger가 실행중입니다.</string>
     <string name="summary_loggingto">기록처:</string>
     <string name="summary_loggingto_screen">화면 전용</string>
     <string name="summary_freq_every">빈도:</string>
@@ -315,7 +314,6 @@
     <string name="customurl_http_basicauthentication">일반 인증</string>
     <string name="hide_notification_from_status_bar_disallowed">Android Oreo버전부터 알림 숨기기 기능은 적용되지 않습니다</string>
     <string name="hide">숨김</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="meters_per_second"> m/s</string>
     <string name="feet_per_second"> ft/s</string>
     <string name="miles_per_hour"> mi/h</string>

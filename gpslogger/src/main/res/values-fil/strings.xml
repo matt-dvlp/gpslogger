@@ -22,7 +22,6 @@
     <string name="txt_travel_distance">Nalakbay:</string>
     <string name="btn_start_logging">Simulan ang pagtatala</string>
     <string name="btn_stop_logging">Itigil ang pagtatala</string>
-    <string name="gpslogger_still_running">Ang GPSLogger ay tumatakbo pa rin.</string>
     <string name="summary_loggingto">Nagtatala sa:</string>
     <string name="summary_loggingto_screen">screen lang</string>
     <string name="summary_freq_every">Dalas:</string>
@@ -283,7 +282,6 @@
     <string name="customurl_http_body">HTTP Katawan</string>
     <string name="customurl_http_headers">Mga header ng HTTP</string>
     <string name="customurl_http_method">HTTP na Paraan</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="ok">OK</string>
     <string name="hide">Itago</string>
     <string name="summary_current_filename">File:</string>

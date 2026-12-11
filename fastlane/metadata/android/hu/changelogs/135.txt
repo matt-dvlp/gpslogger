@@ -1,4 +1,0 @@
-* Javítás: a GPX 1.0 és GPX 1.1 fájlok irány- és sebességelemei
-* Frissítés a Dropbox SDK 7-es verziójára a 2026. januári tanúsítványváltozás miatt
-* A GYIK-képernyők eltávolítása a karbantartási ráfordítás csökkentése érdekében
-* TLS-kiszolgálónév ellenőrzése az ownCloud/Nextcloud kliens használatakor

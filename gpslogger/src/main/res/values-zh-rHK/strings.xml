@@ -3,7 +3,6 @@
     <string name="title_drawer_uploadsettings">上傳設定</string>
     <string name="navigation_drawer_open">打開巡覽列</string>
     <string name="navigation_drawer_close">關閉巡覽列</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="settings_screen_name">GPSLogger設定</string>
     <string name="ok">確定</string>
     <string name="cancel">取消</string>
@@ -26,7 +25,6 @@
     <string name="txt_accuracy">準確度：</string>
     <string name="txt_travel_distance">已去過：</string>
     <string name="btn_stop_logging">停止紀錄</string>
-    <string name="gpslogger_still_running">GPS記錄器仍在運行。</string>
     <string name="hide">隱藏</string>
     <string name="txt_latitude">緯度:</string>
     <string name="txt_satellites">衛星：</string>

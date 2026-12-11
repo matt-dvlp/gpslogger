@@ -3,7 +3,6 @@
     <string name="title_drawer_uploadsettings">تنظیمات بارگزاری</string>
     <string name="navigation_drawer_open">باز کردن منو</string>
     <string name="navigation_drawer_close">بستن منو</string>
-    <string name="app_name_release">گزارش‌گر جی‌پی‌اس</string>
     <string name="settings_screen_name">تنظیمات گزارش‌گر جی‌پی‌اس</string>
     <string name="ok">باشه</string>
     <string name="cancel">لغو</string>
@@ -24,7 +23,6 @@
     <string name="txt_travel_distance">مسافت طی شده:</string>
     <string name="btn_start_logging">آغاز ثبت مسير</string>
     <string name="btn_stop_logging">پايان ثبت مسير</string>
-    <string name="gpslogger_still_running">ثبات Gps هنوز هم در حال اجرا است.</string>
     <string name="summary_loggingto">ورود به:</string>
     <string name="summary_loggingto_screen">فقط روی صفحه نمایش</string>
     <string name="summary_freq_every">فراواني:</string>

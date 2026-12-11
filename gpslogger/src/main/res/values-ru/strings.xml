@@ -23,7 +23,6 @@
     <string name="txt_travel_distance">Пройдено:</string>
     <string name="btn_start_logging">Начать запись</string>
     <string name="btn_stop_logging">Прекратить запись</string>
-    <string name="gpslogger_still_running">GPSLogger запущен.</string>
     <string name="summary_loggingto">Запись в:</string>
     <string name="summary_loggingto_screen">только на экран</string>
     <string name="summary_freq_every">Частота:</string>
@@ -320,7 +319,6 @@
     <string name="customurl_http_method">HTTP-метод</string>
     <string name="customurl_http_basicauthentication">Базовая аутентификация</string>
     <string name="hide_notification_from_status_bar_disallowed">Скрытие уведомления запрещено в Android Oreo и новее</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="hide">Скрыть</string>
     <string name="log_plain_text_csv_advanced_title">Настройки записи в CSV</string>
     <string name="log_plain_text_csv_field_delimiter">Разделитель полей CSV</string>

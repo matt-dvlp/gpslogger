@@ -23,7 +23,6 @@
     <string name="txt_travel_distance">Naglakbay:</string>
     <string name="btn_start_logging">Simulan ang pagtala</string>
     <string name="btn_stop_logging">Ihinto ang pagtala</string>
-    <string name="gpslogger_still_running">Ang GPSLogger ay nananatiling nakatakbo.</string>
     <string name="summary_loggingto">Tumatala sa:</string>
     <string name="summary_loggingto_screen">Sa screen lamang</string>
     <string name="summary_freq_every">Prikwensya:</string>

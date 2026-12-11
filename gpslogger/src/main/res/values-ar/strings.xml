@@ -23,7 +23,6 @@
     <string name="txt_travel_distance">تم مشيها:</string>
     <string name="btn_start_logging">بدء التسجيل</string>
     <string name="btn_stop_logging">توقف التسجيل</string>
-    <string name="gpslogger_still_running">GPSLoggerمازال يعمل .</string>
     <string name="summary_loggingto">التسجيل في:</string>
     <string name="summary_loggingto_screen">الشاشة فقط</string>
     <string name="summary_freq_every">التردد :</string>

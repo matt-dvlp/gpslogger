@@ -18,7 +18,6 @@
     <string name="txt_accuracy">Akkuraatheid:</string>
     <string name="btn_start_logging">Begin Om Te Meld</string>
     <string name="btn_stop_logging">Stop Om Te Meld</string>
-    <string name="gpslogger_still_running">GPSLogger loop nog.</string>
     <string name="summary_loggingto">Meld na:</string>
     <string name="summary_loggingto_screen">slegs skerm</string>
     <string name="summary_freq_every">Frekwensie:</string>

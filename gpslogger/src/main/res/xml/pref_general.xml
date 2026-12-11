@@ -121,17 +121,7 @@
         app:iconSpaceReserved="false">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="https://github.com/mendhak/gpslogger/blob/master/assets/text/privacypolicy.md#privacy-policy" />
-    </Preference>
-
-    <Preference
-        android:icon="@drawable/coffee"
-        android:key="gpsloggerdonate_link"
-        android:title="@string/tip_coffee"
-        app:iconSpaceReserved="false">
-        <intent
-            android:action="android.intent.action.VIEW"
-            android:data="https://paypal.me/mendhak" />
+            android:data="https://github.com/matt-dvlp/gpslogger/blob/redesign/PRIVACY.md" />
     </Preference>
 
     <Preference
@@ -141,26 +131,7 @@
         app:iconSpaceReserved="false">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="https://github.com/mendhak/gpslogger/" />
-    </Preference>
-
-    <Preference
-        android:icon="@mipmap/gpsloggericon3"
-        android:key="gpslogger_site"
-        android:title="https://gpslogger.app"
-        app:iconSpaceReserved="false">
-        <intent
-            android:action="android.intent.action.VIEW"
-            android:data="https://gpslogger.app/" />
-    </Preference>
-
-    <Preference
-        android:key="gpslogger_translations"
-        android:title="Translations"
-        app:iconSpaceReserved="false">
-        <intent
-            android:action="android.intent.action.VIEW"
-            android:data="https://hosted.weblate.org/engage/gpslogger/" />
+            android:data="https://github.com/matt-dvlp/gpslogger/" />
     </Preference>
 
     <Preference
@@ -169,7 +140,7 @@
         app:iconSpaceReserved="false">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="https://github.com/mendhak/gpslogger/blob/master/assets/text/opensource.md#open-source-libraries" />
+            android:data="https://github.com/matt-dvlp/gpslogger/blob/redesign/assets/text/opensource.md#open-source-libraries" />
     </Preference>
 
 </PreferenceScreen>

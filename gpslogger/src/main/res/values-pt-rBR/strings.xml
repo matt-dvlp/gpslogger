@@ -19,7 +19,6 @@
     <string name="txt_travel_distance">Viajou:</string>
     <string name="btn_start_logging">Iniciar Log</string>
     <string name="btn_stop_logging">Parar Log</string>
-    <string name="gpslogger_still_running">GPSLogger está funcionando.</string>
     <string name="summary_loggingto">Salvando em:</string>
     <string name="summary_loggingto_screen">somente tela</string>
     <string name="summary_freq_every">Frequência:</string>
@@ -300,7 +299,6 @@
     <string name="customurl_http_method">Método HTTP</string>
     <string name="customurl_http_basicauthentication">Autenticação básica</string>
     <string name="hide_notification_from_status_bar_disallowed">Opção de esconder notificações está desabilitada no Android Oreo e mais recentes</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="ok">OK</string>
     <string name="log_plain_text_csv_field_delimiter">Delimitador de campo CSV</string>
     <string name="log_plain_text_decimal_comma">Use vírgula (,) como separador decimal em vez de ponto (.)</string>

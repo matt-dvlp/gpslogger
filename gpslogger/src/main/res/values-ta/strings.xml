@@ -22,7 +22,6 @@
     <string name="txt_travel_distance">பயணித்த தூரம்:</string>
     <string name="btn_start_logging">பதிகை தொடங்கு</string>
     <string name="btn_stop_logging">பதிகை நிறுத்து</string>
-    <string name="gpslogger_still_running">GPSLogger இன்னும் இயங்கிகொண்டிருக்கிறது.</string>
     <string name="summary_loggingto_screen">திரைக்கு மட்டும்</string>
     <string name="summary_freq_every">அதிர்வெண்:</string>
     <string name="summary_freq_max">அதிகபட்ச</string>
@@ -212,7 +211,6 @@
     <string name="txt_travel_duration">காலம்:</string>
     <string name="listeners_gps_title">லாக் சி.பி.எச்/சி.என்.எச்.எச் இருப்பிடங்கள்</string>
     <string name="listeners_gps_summary">உங்கள் சாதனத்தில் செயற்கைக்கோள் அடிப்படையிலான இருப்பிட ரிசீவர் வழங்கிய இடங்களை பதிவு செய்கிறது</string>
-    <string name="app_name_release">Gpslogger</string>
     <string name="hide">மறை</string>
     <string name="menu_annotate">சிறுகுறிப்பு</string>
     <string name="summary_loggingto">உள்நுழைவு:</string>

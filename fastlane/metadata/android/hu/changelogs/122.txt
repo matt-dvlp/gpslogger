@@ -1,6 +1,0 @@
-* Google Drive visszatért! Újraimplementálva zárt forráskódú könyvtárak nélkül
-* Hibajavítás: Értesítés véletlenszerűen jelent meg, amikor nem volt használatban
-* Ha helymeghatározási szolgáltatás le van tiltva, most egyszerűen csak figyelmeztető ikonnal várakozik, újraengedélyezés után folytatja a működést.
-* Betűméret módosítása részletes nézetben, hogy a koordináták jobban elférjenek
-* Pontosabb időzítés Doze módban korlátozott helyadatok kezeléséhez
-* Új kettős műveleti beállítás a Feltöltési beállítások között

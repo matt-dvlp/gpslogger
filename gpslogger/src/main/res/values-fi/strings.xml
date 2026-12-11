@@ -23,7 +23,6 @@
     <string name="txt_travel_distance">Matkan pituus:</string>
     <string name="btn_start_logging">Aloita seuranta</string>
     <string name="btn_stop_logging">Lopeta seuranta</string>
-    <string name="gpslogger_still_running">GPSLogger on yhä käynnissä.</string>
     <string name="summary_loggingto">Tallenteen sijainti:</string>
     <string name="summary_loggingto_screen">vain näyttö</string>
     <string name="summary_freq_every">Taajuus:</string>
@@ -294,7 +293,6 @@
     <string name="new_file_custom_message">Voit käyttää %SER:ää laitesarjalle, %YEAR, %MONTH, %MONTHNAME, %DAY, %DAYNAME, %HOUR, %MIN, %PROFILE, %VER versiolle</string>
     <string name="log_customurl_summary_detailed">Lähettää pyynnön mukautettuun URL-osoitteeseen aina, kun sijaintipiste kaapataan. Riippuu kirjausvälistä.</string>
     <string name="started_at">alkoi</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="emailprovider_google">Google Mail</string>
     <string name="annotation_requires_logging">Huomautukset edellyttävät kirjautumista näihin: CSV/GPX/KML/Custom URL/GeoJSON</string>
     <string name="google_drive_setup_title">Google Drive</string>

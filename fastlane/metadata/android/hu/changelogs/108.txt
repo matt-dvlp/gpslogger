@@ -1,2 +1,0 @@
-GPSLogger újracsomagolása az F-Droidhoz.
-Google Drive tevékenységfelismerés és Play Services függőségeinek eltávolítása.

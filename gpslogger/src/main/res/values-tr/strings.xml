@@ -3,7 +3,6 @@
     <string name="title_drawer_uploadsettings">Yükleme ayarları</string>
     <string name="navigation_drawer_open">Navigasyon çizimini aç</string>
     <string name="navigation_drawer_close">Navigasyon çizimini kapat</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="settings_screen_name">GPSLogger Ayarları</string>
     <string name="ok">Tamam</string>
     <string name="cancel">İptal</string>
@@ -24,7 +23,6 @@
     <string name="txt_travel_distance">Seyahat Mesafesi:</string>
     <string name="btn_start_logging">Günlüğü Başlat</string>
     <string name="btn_stop_logging">Günlüğü durdur</string>
-    <string name="gpslogger_still_running">GPSLogger hala çalışıyor.</string>
     <string name="summary_loggingto">Günlük türü:</string>
     <string name="summary_loggingto_screen">yalnızca ekran</string>
     <string name="summary_freq_every">Sıklık:</string>

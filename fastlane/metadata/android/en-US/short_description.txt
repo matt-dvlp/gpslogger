@@ -1,1 +1,1 @@
-A lightweight GPS logger, battery efficient, GPX/KML, add notes, share, upload.
+Share your live location with someone you trust, with one big button

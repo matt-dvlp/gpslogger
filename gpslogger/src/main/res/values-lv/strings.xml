@@ -3,7 +3,6 @@
     <string name="title_drawer_uploadsettings">Aigšupielādes iestatījumi</string>
     <string name="navigation_drawer_open">Atvērt pārvietošanās slīdošo izvēlni</string>
     <string name="navigation_drawer_close">Aizvērt pārvietošanās slīdošo izvēlni</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="settings_screen_name">GPSLogger iestatījumi</string>
     <string name="cancel">Atcelt</string>
     <string name="could_not_write_to_file">Nevarēja rakstīt datnē</string>
@@ -23,7 +22,6 @@
     <string name="txt_travel_distance">Veiktais attālums:</string>
     <string name="btn_start_logging">Sākt žurnalēšanu</string>
     <string name="btn_stop_logging">Beigt žurnalēšanu</string>
-    <string name="gpslogger_still_running">GPSLogger joprojām darbojas.</string>
     <string name="summary_loggingto">Žurnalē:</string>
     <string name="summary_loggingto_screen">tikai ekrāns</string>
     <string name="summary_freq_every">Biežums:</string>

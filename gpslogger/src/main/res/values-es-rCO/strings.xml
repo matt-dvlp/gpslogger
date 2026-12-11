@@ -7,7 +7,6 @@
     <string name="title_drawer_uploadsettings">Configuración de carga</string>
     <string name="navigation_drawer_open">Cajón de navegación abierto</string>
     <string name="navigation_drawer_close">Cajón de navegación cerrado</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="settings_screen_name">Configuración de GPSLogger</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancelar</string>
@@ -95,7 +94,6 @@
     <string name="log_kml_title">Iniciar sesión en KML</string>
     <string name="log_kml_summary">Registrar ubicaciones en un archivo KML v2.2</string>
     <string name="txt_accuracy">Precisión:</string>
-    <string name="gpslogger_still_running">El GPSLogger todavía está funcionando.</string>
     <string name="gpsprovider_unavailable">No hay proveedor de GPS disponible. Compruebe la configuración de su ubicación y habilite un proveedor de ubicación.</string>
     <string name="started">Comenzó</string>
     <string name="log_plain_text_title">Iniciar sesión en CSV</string>

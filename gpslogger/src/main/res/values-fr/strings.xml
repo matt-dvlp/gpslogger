@@ -3,7 +3,6 @@
     <string name="title_drawer_uploadsettings">Paramètres d\'envoi</string>
     <string name="navigation_drawer_open">Ouvrir le menu de navigation</string>
     <string name="navigation_drawer_close">Fermer le menu de navigation</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="settings_screen_name">Paramètres de GPSLogger</string>
     <string name="ok">OK</string>
     <string name="cancel">Annuler</string>
@@ -25,7 +24,6 @@
     <string name="txt_travel_distance">Parcouru :</string>
     <string name="btn_start_logging">Démarrer l\'enregistrement</string>
     <string name="btn_stop_logging">Arrêter l\'enregistrement</string>
-    <string name="gpslogger_still_running">GPSLogger est toujours en exécution.</string>
     <string name="summary_loggingto">Enregistrement vers :</string>
     <string name="summary_loggingto_screen">écran uniquement</string>
     <string name="summary_freq_every">Fréquence :</string>

@@ -3,7 +3,6 @@
     <string name="title_drawer_uploadsettings">Feltöltési beállítások</string>
     <string name="navigation_drawer_open">Navigációs menü</string>
     <string name="navigation_drawer_close">Navigációs menü bezárása</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="settings_screen_name">GPSLogger Beállítások</string>
     <string name="ok">OK</string>
     <string name="cancel">Mégse</string>
@@ -25,7 +24,6 @@
     <string name="txt_travel_distance">Megtett út:</string>
     <string name="btn_start_logging">Rögzítés indítása</string>
     <string name="btn_stop_logging">Rögzítés leállítása</string>
-    <string name="gpslogger_still_running">GPSLogger fut.</string>
     <string name="summary_loggingto">Rögzítés ide:</string>
     <string name="summary_loggingto_screen">Csak képernyőn</string>
     <string name="summary_freq_every">Időköz:</string>
@@ -414,7 +412,6 @@
     <string name="log_dawarich_filepath">Pufferfájl elérési útja</string>
     <string name="log_dawarich_filepath_summary">Puffer tartós tárolására szolgáló fájl elérési útja</string>
     <string name="log_dawarich_apikey">Dawarich API-kulcs</string>
-    <string name="app_name_debug">GPSLogger DEV</string>
     <string name="dawarich_bulk_min_title">Kötegelt feltöltéshez a minimális pontok száma</string>
     <string name="dawarich_bulk_min_summary">Kötegelt feltöltéshez szükséges helyadatpontok minimális száma (a küldés csak e szám elérésekor indul)</string>
     <string name="dawarich_bulk_max_title">Kötegelt feltöltéshez a maximális pontok száma</string>

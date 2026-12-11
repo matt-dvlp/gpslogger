@@ -22,7 +22,6 @@
     <string name="txt_travel_distance">Sträcka:</string>
     <string name="btn_start_logging">Starta loggning</string>
     <string name="btn_stop_logging">Stoppa loggning</string>
-    <string name="gpslogger_still_running">GPSLogger körs fortfarande.</string>
     <string name="summary_loggingto">Loggar till:</string>
     <string name="summary_loggingto_screen">endast skärm</string>
     <string name="summary_freq_every">Frekvens:</string>

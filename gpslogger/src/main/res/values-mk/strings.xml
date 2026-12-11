@@ -19,7 +19,6 @@
     <string name="change_language_title">Промени јазик</string>
     <string name="change_language_summary">Не се сите јазици целосно преведени! Мора да ја рестатирате апликацијата за да има ефект промената на јазикот.</string>
     <string name="hide_notification_from_status_bar">Сокриј ги известувањата од статусната лента</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="ok">ОК</string>
     <string name="cancel">Откажи</string>
     <string name="hide">Скриј</string>
@@ -36,7 +35,6 @@
     <string name="could_not_write_to_file">Неможеше да се запише фајлот</string>
     <string name="btn_start_logging">Почни со логирање</string>
     <string name="btn_stop_logging">Престани со логирање</string>
-    <string name="gpslogger_still_running">GPSLogger сеуште работи.</string>
     <string name="summary_loggingto">Се логира во:</string>
     <string name="summary_loggingto_screen">само екран</string>
     <string name="summary_freq_every">Фреквенција:</string>

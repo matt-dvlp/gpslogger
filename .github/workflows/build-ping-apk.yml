@@ -53,3 +53,23 @@ jobs:
             --title "Ping build" \
             --notes "Test build of commit ${GITHUB_SHA}. Installs as Ping (app.waymark.sender) next to the normal GPSLogger." \
             --target "${GITHUB_SHA}"
+
+  # Compiles the release variant exactly as F-Droid will (minify + shrink, no signing, no test key).
+  # Publishes nothing; it only proves that assembleRelease works.
+  release-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Build unsigned release APK
+        run: ./gradlew assembleRelease -Dpre-dex=false --no-configuration-cache
+
+      - name: Check the release APK exists
+        run: ls -l gpslogger/build/outputs/apk/release/*.apk

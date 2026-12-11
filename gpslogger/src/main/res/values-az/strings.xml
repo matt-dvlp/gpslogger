@@ -23,7 +23,6 @@
     <string name="txt_travel_distance">Səyahət məsafəsi:</string>
     <string name="btn_start_logging">Jurnala Yazmağı Başlat</string>
     <string name="btn_stop_logging">Jurnala Yazmağı Dayandır</string>
-    <string name="gpslogger_still_running">GPSLogger hələ də işləyir.</string>
     <string name="summary_loggingto">Jurnal növü:</string>
     <string name="summary_loggingto_screen">yalnız ekran</string>
     <string name="summary_freq_every">Tezlik:</string>

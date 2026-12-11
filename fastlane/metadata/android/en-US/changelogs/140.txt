@@ -1,0 +1,1 @@
+First release of Ping: share your live location with one big Start button, a timer, a map sketch and an optional map background.

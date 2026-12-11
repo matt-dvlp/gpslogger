@@ -20,7 +20,6 @@
     <string name="txt_travel_distance">Dolžina poti:</string>
     <string name="btn_start_logging">Začni pisati v dnevnik</string>
     <string name="btn_stop_logging">Ustavi pisanje v dnevnik</string>
-    <string name="gpslogger_still_running">GPSLogger še vedno deluje.</string>
     <string name="summary_loggingto">Zapisuj v:</string>
     <string name="summary_loggingto_screen">samo na zaslonu</string>
     <string name="summary_freq_every">Pogostost:</string>

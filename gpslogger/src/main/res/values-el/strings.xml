@@ -23,7 +23,6 @@
     <string name="txt_travel_distance">Έχετε ταξιδέψει:</string>
     <string name="btn_start_logging">Έναρξη καταγραφής</string>
     <string name="btn_stop_logging">Διακοπή καταγραφής</string>
-    <string name="gpslogger_still_running">Το GPSLogger εξακολουθεί να εκτελείται.</string>
     <string name="summary_loggingto">Σύνδεση στο:</string>
     <string name="summary_loggingto_screen">μόνο οθόνη</string>
     <string name="summary_freq_every">Συχνότητα:</string>

@@ -1,9 +1,0 @@
-* ownCloud/Nextcloud feltöltési hibájának javítása
-* Android új tárhelykorlátozásai miatt csak az alkalmazás saját mappáiba lehet írni
-
-* Android 10-től az engedélyezési folyamat a „Mindig engedélyezés” lehetőséget kéri
-* Engedélyezési folyamat az akkumulátoroptimalizálás kikapcsolását is kéri
-* Engedélyezési folyamat körülményes, elnézést; a háttérben futás korlátozásaival kapcsolatos számos támogatási kérés miatt szükséges.
-* Adaptív ikonok, köszönet @kanru-nak
-* Általános beállításokban új lehetőség az alkalmazás visszaállítására (törli az alkalmazás összes fájlját és engedélyét)
-* Frissített fordítások a Crowdinból

@@ -293,7 +293,7 @@ public class GpsMainActivity extends AppCompatActivity
         if (dialogTag.equalsIgnoreCase("PERMISSIONS_START")){
             switch(which){
                 case BUTTON_NEUTRAL:
-                    String url = "https://gpslogger.app/privacypolicy.html";
+                    String url = "https://github.com/matt-dvlp/gpslogger/blob/redesign/PRIVACY.md";
                     Intent i = new Intent(Intent.ACTION_VIEW);
                     i.setData(Uri.parse(url));
                     startActivity(i);
@@ -1085,7 +1085,12 @@ public class GpsMainActivity extends AppCompatActivity
 
         TextView buildStamp = (TextView) findViewById(R.id.pingBuildStamp);
         if (buildStamp != null) {
-            buildStamp.setText(getString(R.string.ping_build_stamp, BuildConfig.PING_BUILD));
+            if (BuildConfig.DEBUG) {
+                buildStamp.setText(getString(R.string.ping_build_stamp, BuildConfig.PING_BUILD));
+            } else {
+                // Release builds show no stamp (and carry no build time, so builds can be reproduced).
+                buildStamp.setVisibility(View.GONE);
+            }
         }
 
         tabShare.setOnClickListener(new View.OnClickListener() {

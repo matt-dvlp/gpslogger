@@ -23,7 +23,6 @@
     <string name="txt_travel_distance">Nukeliauta:</string>
     <string name="btn_start_logging">Pradėti</string>
     <string name="btn_stop_logging">Baigti</string>
-    <string name="gpslogger_still_running">GPSLogger vis dar dirba.</string>
     <string name="summary_loggingto">Išsaugoma į:</string>
     <string name="summary_loggingto_screen">tik ekranas</string>
     <string name="summary_freq_every">Dažnis:</string>
@@ -132,7 +131,6 @@
     <string name="autoftp_directory">Aplankas</string>
     <string name="save">Išsaugoti</string>
     <string name="hide">Slėpti</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="not_applicable">netaikoma</string>
     <string name="meters_per_second"> m/s</string>
     <string name="feet_per_second"> ft/s</string>

@@ -12,7 +12,6 @@
     <!-- Settings activity -->
     <!-- Settings -->
     <string name="navigation_drawer_open">Agor drôr llywio</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="settings_screen_name">Gosodiadau GPSLogger</string>
     <string name="cancel">Diddymu</string>
     <string name="hide">Cuddio</string>
@@ -29,7 +28,6 @@
     <string name="txt_travel_distance">Teithiwyd:</string>
     <string name="btn_start_logging">Dechrau Logio</string>
     <string name="btn_stop_logging">Stopio Logio</string>
-    <string name="gpslogger_still_running">Mae GPSLogger dal yn rhedeg.</string>
     <string name="summary_loggingto">Logio i:</string>
     <string name="summary_loggingto_screen">sgrin yn unig</string>
     <string name="summary_freq_every">Amlder:</string>

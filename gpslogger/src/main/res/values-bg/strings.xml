@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name_release">GPSЛогър</string>
     <string name="settings_screen_name">GPSЛогър Настройки</string>
     <string name="txt_latitude">Географска ширина:</string>
     <string name="menu_exit">Изход</string>
@@ -8,7 +7,6 @@
     <string name="txt_travel_distance">Изминати:</string>
     <string name="btn_stop_logging">Спри Запис</string>
     <string name="btn_start_logging">Започни Запис</string>
-    <string name="gpslogger_still_running">GPSЛогър все още работи.</string>
     <string name="summary_loggingto">Запис в:</string>
     <string name="summary_freq_every">Честота:</string>
     <string name="summary_freq_max">максимум</string>

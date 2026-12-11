@@ -3,7 +3,6 @@
     <string name="title_drawer_uploadsettings">Carregar configurações</string>
     <string name="navigation_drawer_open">Abrir menu de navegação</string>
     <string name="navigation_drawer_close">Fechar menu de navegação</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="settings_screen_name">Configurações do GPSLogger</string>
     <string name="ok">Ok</string>
     <string name="cancel">Cancelar</string>
@@ -25,7 +24,6 @@
     <string name="txt_travel_distance">Viajado:</string>
     <string name="btn_start_logging">Iniciar registo</string>
     <string name="btn_stop_logging">Parar registo</string>
-    <string name="gpslogger_still_running">GPSLogger ainda está a correr.</string>
     <string name="summary_loggingto">A guardar em:</string>
     <string name="summary_loggingto_screen">apenas ecrã</string>
     <string name="summary_freq_every">Frequência:</string>

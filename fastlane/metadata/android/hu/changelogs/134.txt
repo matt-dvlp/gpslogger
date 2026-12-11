@@ -1,7 +1,0 @@
-* Akkumulátoroptimalizálás kikapcsolása mostantól kötelező, enélkül az operációs rendszer leállítja a szolgáltatásokat.
-* GYIK teljes képernyőszélességű elrendezésének javítása Android 15-ön.
-* Automatikus küldés időzítője a rögzítés leállítása után is újra beállítódott, ezért az értesítés ismét megjelent.
-* e-mail-fejlécek és MIME-típusok helyes továbbítása.
-* Elavult helyadatok figyelmen kívül hagyása.
-* Időszűrő passzív helyadatokhoz.
-* Kísérleti funkció: rögzítés csak jelentős mozgás esetén

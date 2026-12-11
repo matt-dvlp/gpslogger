@@ -23,7 +23,6 @@
     <string name="txt_travel_distance">Đã di chuyển:</string>
     <string name="btn_start_logging">Bắt đầu ghi</string>
     <string name="btn_stop_logging">Dừng ghi</string>
-    <string name="gpslogger_still_running">GPSLogger vẫn đang chạy.</string>
     <string name="summary_loggingto">Ghi vào:</string>
     <string name="summary_loggingto_screen">chỉ màn hình</string>
     <string name="summary_freq_every">Tần số:</string>
@@ -312,7 +311,6 @@
     <string name="customurl_http_method">Phương thức HTTP</string>
     <string name="customurl_http_basicauthentication">Xác thực cơ bản</string>
     <string name="hide_notification_from_status_bar_disallowed">Ẩn thông báo không được phép từ Android Oreo trở đi</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="hide">Ẩn</string>
     <string name="time_hms_format" formatted="false">%sh %sm %ss</string>
     <string name="log_plain_text_csv_advanced_title">Nhập vào cài đặt CSV</string>

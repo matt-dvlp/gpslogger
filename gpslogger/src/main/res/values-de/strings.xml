@@ -3,7 +3,6 @@
     <string name="title_drawer_uploadsettings">Hochladen - Einstellungen</string>
     <string name="navigation_drawer_open">Navigationsmenü öffnen</string>
     <string name="navigation_drawer_close">Navigationsmenü schließen</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="settings_screen_name">GPSLogger - Einstellungen</string>
     <string name="ok">OK</string>
     <string name="cancel">Abbrechen</string>
@@ -25,7 +24,6 @@
     <string name="txt_travel_distance">Zurückgelegt:</string>
     <string name="btn_start_logging">Aufzeichnung starten</string>
     <string name="btn_stop_logging">Aufzeichnung anhalten</string>
-    <string name="gpslogger_still_running">GPSLogger läuft noch.</string>
     <string name="summary_loggingto">Aufzeichnen nach:</string>
     <string name="summary_loggingto_screen">Nur Bildschirm</string>
     <string name="summary_freq_every">Häufigkeit:</string>
@@ -403,7 +401,6 @@
     <string name="customurl_autosend_sleep">Verzögerung beim Deaktivieren des automatischen Versands</string>
     <string name="significant_motion_bypass_interval_summary">Bei längeren Zeiträumen ohne nennenswerte Bewegung wird die Überprüfung gelegentlich übersprungen und dennoch ein Herzschlagprotokoll gemäß diesem Intervall erstellt. Bei einem Wert von weniger als 1 Minute wird das Intervall deaktiviert.</string>
     <string name="http_file_upload_http_headers">HTTP-Header</string>
-    <string name="app_name_debug">GPSLogger DEV</string>
     <string name="dawarich_bulk_min_title">Mindestpositionen je Sammelupload</string>
     <string name="dawarich_bulk_min_summary">Mindestanzahl an Positionen die benötigt wird, bevor ein Sammelupload
         stattfindet (es wird bis zum Erreichen gewartet)

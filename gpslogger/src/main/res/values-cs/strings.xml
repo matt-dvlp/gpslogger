@@ -22,7 +22,6 @@
     <string name="txt_travel_distance">Procestováno:</string>
     <string name="btn_start_logging">Spustit zápis</string>
     <string name="btn_stop_logging">Ukončit zápis</string>
-    <string name="gpslogger_still_running">GPSLogger stále běží.</string>
     <string name="summary_loggingto">Zapisuji do:</string>
     <string name="summary_loggingto_screen">pouze displej</string>
     <string name="summary_freq_every">Frekvence:</string>
@@ -301,7 +300,6 @@
     <string name="customurl_basicauth_hide_password">Skrýt heslo</string>
     <string name="customurl_basicauth_hide_password_summary">Heslo nepůjde zobrazit v plaintextu a neexportuje se do souboru profilu</string>
     <string name="hide_notification_from_status_bar_disallowed">Skrytí notifikací není povoleno ve verzi Android Oreo a novějším</string>
-    <string name="app_name_release">GPSLogger</string>
     <string name="ok">OK</string>
     <string name="hide">Skrýt</string>
     <string name="summary_freq_max">maximum</string>
