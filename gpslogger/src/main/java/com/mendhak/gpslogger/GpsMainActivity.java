@@ -656,9 +656,9 @@ public class GpsMainActivity extends AppCompatActivity
 
     /** Back: close the menu, then go to Share, then press twice to leave. */
     private void handleBack() {
-        DrawerLayout drawerLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
-        if (drawerLayout.isDrawerOpen(Gravity.LEFT)) {
-            toggleDrawer();
+        // The menu is MaterialDrawer's own drawer (it wraps the screen in its own DrawerLayout), so ask it directly.
+        if (materialDrawer != null && materialDrawer.isDrawerOpen()) {
+            materialDrawer.closeDrawer();
             return;
         }
 
