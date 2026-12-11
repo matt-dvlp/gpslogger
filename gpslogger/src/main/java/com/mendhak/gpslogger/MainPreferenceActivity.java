@@ -70,6 +70,17 @@ public class MainPreferenceActivity extends AppCompatActivity {
             return windowInsets;
         });
 
+        // Back arrives through the back dispatcher (the manifest opts in to the new back handling), so the old
+        // onBackPressed override alone is never called: check the form, then close this screen.
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (isFormValid()) {
+                    finish();
+                }
+            }
+        });
+
         Toolbar toolbar = (Toolbar)findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if(getSupportActionBar() != null){

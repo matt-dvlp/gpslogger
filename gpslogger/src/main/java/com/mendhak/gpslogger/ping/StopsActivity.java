@@ -34,6 +34,13 @@ public class StopsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Back goes through the back dispatcher (manifest opts in to the new back handling): close this screen.
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                finish();
+            }
+        });
         route = new PingRoute(this);
 
         LinearLayout root = new LinearLayout(this);
